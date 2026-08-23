@@ -608,6 +608,31 @@ select:focus {
   color: var(--ink-faint);
   margin: 0;
 }
+.hero-signals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s4);
+  margin-top: var(--s4);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+.hero-signals span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.signal-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--ink-faint);
+}
+.signal-dot.live {
+  background: var(--computed);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--computed) 18%, transparent);
+}
+.signal-dot.source { background: var(--link); }
 
 /* ------------------------------------------------------- chat demo card */
 .phone {
@@ -622,6 +647,10 @@ select:focus {
   height: 540px;
   display: flex;
   flex-direction: column;
+  isolation: isolate;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--surface) 96%, var(--coral)) 0%, var(--surface) 24%),
+    var(--surface);
 }
 .phone-bar {
   display: flex;
@@ -636,6 +665,27 @@ select:focus {
   font-weight: 700;
   color: var(--ink-muted);
 }
+.channel-members {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  padding-left: var(--s2);
+}
+.channel-members b {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-left: -5px;
+  border: 2px solid var(--surface-sunk);
+  border-radius: 50%;
+  background: #66544c;
+  color: #fff;
+  font-size: 8px;
+  letter-spacing: -0.02em;
+}
+.channel-members b:nth-child(2) { background: #6b654b; }
+.channel-members b:nth-child(3) { background: var(--coral); }
 .phone-body {
   display: flex;
   flex-direction: column;
@@ -708,6 +758,25 @@ select:focus {
   text-underline-offset: 2px;
   margin-right: var(--s2);
 }
+.srcs .source-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0 var(--s2) var(--s1) 0;
+  padding: 3px 7px 3px 4px;
+  border: 1px solid color-mix(in srgb, var(--link) 26%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 75%, transparent);
+  text-decoration: none;
+}
+.source-chip i {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: var(--link);
+}
+.source-chip.tc i { background: #18a9e8; }
+.source-chip.cb i { background: #1f8c76; }
 
 /* ------------------------------------------- hero demo (JS-driven loop)
    app.js plays the conversation: three messages, the ask, a typing pause,
