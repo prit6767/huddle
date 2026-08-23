@@ -22,7 +22,7 @@
         <span>Huddle</span>
       </a>
       <nav class="topnav">
-        <a class="active" href="/integrations.html">Integrations</a>
+        <a class="active integration-nav" href="/integrations.html"><span>◌</span> Integrations <b>4</b></a>
         <a href="/#platforms">Add it</a>
       </nav>
     </header>
@@ -37,27 +37,34 @@
           <span><b>1</b> self-hosted adapter</span>
           <span><b>4+</b> in development</span>
         </div>
+        <nav class="integration-tabs" aria-label="Integration guides">
+          <a href="#slack">Slack</a>
+          <a href="#google-chat">Google Chat</a>
+          <a href="#telegram">Telegram</a>
+          <a href="#discord">Discord</a>
+          <a href="#roadmap">Coming soon</a>
+        </nav>
       </section>
 
       <section class="integration-section" aria-labelledby="available-heading">
         <div class="section-kicker"><span></span><p>Available now</p></div>
         <h2 id="available-heading">Pick the chat your team already uses.</h2>
         <div class="integration-grid">
-          <article class="integration-card available slack-card">
+          <article class="integration-card available slack-card" id="slack">
             <header><span class="integration-mark slack-mark">S</span><div><h3>Slack</h3><p>Hosted · one-click install</p></div><span class="status-live">Live</span></header>
             <p>Invite Huddle to a channel, @mention it, and get concise answers with sources in the same thread.</p>
             <ol><li>Choose <b>Add to Slack</b>.</li><li>Authorize the workspace.</li><li>Invite Huddle to any channel.</li></ol>
             <a class="btn primary card-cta" href="/slack/install">Add to Slack</a>
           </article>
 
-          <article class="integration-card available google-card">
+          <article class="integration-card available google-card" id="google-chat">
             <header><span class="integration-mark google-mark">G</span><div><h3>Google Chat</h3><p>Hosted · Workspace app</p></div><span class="status-live">Live</span></header>
             <p>Use Huddle in a space or direct message. It responds when mentioned and keeps the surrounding conversation in mind.</p>
             <ol><li>Open <b>New chat → Find apps</b>.</li><li>Search for <b>Huddle</b>.</li><li>Add it to your space and @mention it.</li></ol>
             <a class="btn ghost card-cta" href="/#platforms">Google Chat setup</a>
           </article>
 
-          <article class="integration-card available telegram-card">
+          <article class="integration-card available telegram-card" id="telegram">
             <header><span class="integration-mark telegram-mark">T</span><div><h3>Telegram</h3><p>Hosted · group bot</p></div><span class="status-live">Live</span></header>
             <p>Bring Huddle into a group, reply to it or @mention it, and settle the question without leaving the thread.</p>
             <ol><li>Open the Huddle bot.</li><li>Tap <b>Add to Group</b>.</li><li>Reply to it or @mention <b>@Huddle</b>.</li></ol>
@@ -70,7 +77,7 @@
         <div class="section-kicker muted-kicker"><span></span><p>Self-hosted</p></div>
         <h2 id="self-hosted-heading">Run Huddle on your own infrastructure.</h2>
         <div class="integration-grid one-card">
-          <article class="integration-card discord-card">
+          <article class="integration-card discord-card" id="discord">
             <header><span class="integration-mark discord-mark">D</span><div><h3>Discord</h3><p>Existing adapter · self-hosted</p></div><span class="status-outline">Self-host</span></header>
             <p>The Discord adapter is in the open-source project. Bring your own bot token and run it alongside Huddle’s Node server.</p>
             <ol><li>Create a Discord application and bot.</li><li>Enable the <b>Message Content</b> intent.</li><li>Set <code>DISCORD_BOT_TOKEN</code> and run <code>npm run bots</code>.</li></ol>
@@ -79,7 +86,7 @@
         </div>
       </section>
 
-      <section class="integration-section roadmap-section" aria-labelledby="roadmap-heading">
+      <section class="integration-section roadmap-section" id="roadmap" aria-labelledby="roadmap-heading">
         <div class="section-kicker muted-kicker"><span></span><p>On the roadmap</p></div>
         <h2 id="roadmap-heading">More places for Huddle to show up.</h2>
         <p class="integration-intro">These connectors are not available yet. They are shown here so the product roadmap is clear—not as a promise that Huddle already works in them.</p>

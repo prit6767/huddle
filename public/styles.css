@@ -1551,6 +1551,27 @@ select:focus {
   padding: 0 clamp(var(--s4), 5vw, var(--s7)) var(--s9);
 }
 .topnav a.active { color: var(--coral); }
+.topnav .integration-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border: 1px solid color-mix(in srgb, var(--coral) 30%, transparent);
+  border-radius: var(--r-chip);
+  color: var(--coral);
+}
+.topnav .integration-nav span { font-size: 17px; line-height: 0; }
+.topnav .integration-nav b {
+  display: grid;
+  place-items: center;
+  min-width: 17px;
+  height: 17px;
+  border-radius: 999px;
+  background: var(--coral);
+  color: #fff;
+  font-size: 10px;
+}
+.topnav .integration-nav:hover { border-color: var(--coral); color: var(--coral); }
 .integrations-hero {
   max-width: 760px;
   padding: clamp(72px, 10vw, 132px) 0 clamp(54px, 8vw, 92px);
@@ -1579,6 +1600,23 @@ select:focus {
   font-weight: 700;
 }
 .integration-stats b { color: var(--ink); }
+.integration-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin-top: var(--s5);
+}
+.integration-tabs a {
+  padding: 8px 11px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-chip);
+  color: var(--ink-muted);
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+}
+.integration-tabs a:first-child { border-color: color-mix(in srgb, var(--coral) 52%, var(--hairline)); color: var(--coral); }
+.integration-tabs a:hover { border-color: var(--coral); color: var(--coral); }
 .integration-section { padding: clamp(48px, 7vw, 84px) 0; border-top: 1px solid var(--hairline); }
 .section-kicker { display: flex; align-items: center; gap: 8px; margin-bottom: var(--s3); }
 .section-kicker span { width: 8px; height: 8px; border-radius: 50%; background: var(--computed); box-shadow: 0 0 0 4px color-mix(in srgb, var(--computed) 14%, transparent); }
