@@ -1,4 +1,4 @@
-import {ArrowRight, BadgeCheck, BriefcaseBusiness, House, LockKeyhole, Repeat2, ReceiptText, UserRoundCheck} from 'lucide-react';
+import {BriefcaseBusiness, House, LockKeyhole, Repeat2, ReceiptText} from 'lucide-react';
 
 export const examples=[
  {id:'lease',label:'Lease',icon:House,term:'Cleaning fee',detail:'$180'},
@@ -9,12 +9,12 @@ export const examples=[
 
 export function HomeIntro(){
  return <div className="home-intro">
-  <a className="announcement" href="#examples"><span className="new">Demo</span>See a sample scan <ArrowRight size={14}/></a>
-  <h1>Know what you’re <em>signing.</em></h1>
-  <p>Find fees, deadlines and tricky terms in your contract. Get clear explanations and questions to ask before you sign.</p>
-  <div className="presets" aria-label="Explore examples">{examples.map(({id,label,icon:Icon})=><a className="preset" key={id} href={'#example-'+id}><Icon size={16}/>{label}</a>)}</div>
+
+  <h1>Know what you’re signing<em>.</em></h1>
+  <p>Paste a clause or add a document to find fees, deadlines and terms worth a second look.</p>
+  <div className="presets" aria-label="Explore examples"><span>Examples</span>{examples.map(({id,label})=><a className="preset" key={id} href={'#example-'+id}>{label}</a>)}</div>
  </div>
 }
 export function TrustRow(){
- return <div className="home-trust"><a href="/privacy"><LockKeyhole/>On-device scan</a><span><UserRoundCheck/>No account</span><a href="#formats"><BadgeCheck/>Supported files</a></div>
+ return <div className="home-trust"><a href="/privacy"><LockKeyhole/>On-device scan</a><span>No account</span><a href="#formats">Supported files</a></div>
 }

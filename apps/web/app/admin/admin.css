@@ -231,7 +231,7 @@ body:has(.admin-console) > footer {
     border-color 0.2s;
 }
 .dash-kpis button:first-child {
-  background: linear-gradient(110deg, #36241e, #211d1b);
+  background: #211d1b;
   border-color: #673b2d;
 }
 .dash-kpis button:hover {
@@ -498,7 +498,7 @@ body:has(.admin-console) > footer {
 }
 .dash-busy {
   height: 220px;
-  background: linear-gradient(115deg, #191918, #242321, #191918);
+  background: #211d1b;
 }
 @media (max-width: 1120px) {
   .admin-console {

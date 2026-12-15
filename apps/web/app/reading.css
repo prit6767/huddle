@@ -6,7 +6,7 @@
 .rr-room .analysis-pane .rr-nav button[aria-current=page]:not(.cr-button){color:var(--rust);background:white;box-shadow:0 1px 4px #42200019}
 .rr-room .analysis-pane .rr-nav button:hover:not(.cr-button){background:#fff9f2;color:var(--rust)}
 .rr-room .analysis-pane .rr-nav b{background:var(--rust);color:white;border-radius:10px;padding:2px 5px;line-height:1}
-.rr-room .analysis-pane .rr-simple{background:linear-gradient(120deg,#fff0e4,#fffaf5);border:1px solid #efd7c6;margin:0 0 20px;padding:18px 20px}
+.rr-room .analysis-pane .rr-simple{background:#fff3ea;border:1px solid #efd7c6;margin:0 0 20px;padding:18px 20px}
 .brief-label,.queue-heading,.queue-actions,.brief-figures,.topic-choices,.queue-filters,.queue-complete{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .brief-label{font-size:17px;font-weight:600;letter-spacing:-.02em}
 .brief-label svg{color:var(--rust)}

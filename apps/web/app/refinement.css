@@ -13,7 +13,7 @@ h2 { font-size:clamp(2.5rem,4vw,4rem); }
 .button.small { min-height:44px; font-size:13px; }
 .text-link,.text-button { font-size:14px; min-height:44px; }
 .eyebrow { font-size:11px; letter-spacing:.12em; }
-.home-hero { padding:68px 5% 48px; overflow:hidden; background:radial-gradient(ellipse at 50% 70%,#e6eadf 0,transparent 68%); }
+.home-hero { padding:68px 5% 48px; overflow:hidden; background:#faf8f5; }
 .hero-intro { text-align:center; max-width:900px; margin-inline:auto; }
 .edition-label { display:inline-flex; gap:9px; align-items:center; color:var(--muted); font-size:13px; }
 .hero-intro h1 { font-size:clamp(3.5rem,6.6vw,6.4rem); line-height:1.01; margin:24px 0 22px; }
