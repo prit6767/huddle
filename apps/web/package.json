@@ -1,0 +1,39 @@
+{
+  "name": "huddle-homeowner",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --port 3001",
+    "build": "next build",
+    "start": "next start --port 3001",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test lib/*.test.ts worker/*.test.ts worker/*.test.mjs",
+    "prebuild": "node scripts/pdf-assets.mjs",
+    "predev": "node scripts/pdf-assets.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource/figtree": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "@fontsource/inter": "^5.3.1",
+    "@tesseract.js-data/eng": "^1.0.0",
+    "lucide-react": "latest",
+    "motion": "^15.0.1",
+    "next": "latest",
+    "pdfjs-dist": "^6.5.438",
+    "react": "latest",
+    "react-dom": "latest",
+    "tesseract.js": "^7.0.0",
+    "zod": "latest"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "latest",
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "tailwindcss": "latest",
+    "tsx": "latest",
+    "typescript": "latest"
+  }
+}

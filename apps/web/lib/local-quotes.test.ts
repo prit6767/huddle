@@ -1,0 +1,6 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';
+import {totalCandidates,reviewedQuote} from './local-quotes';
+test('literal totals retain page and original wording without adding line items',()=>{assert.deepEqual(totalCandidates([{page:2,text:'Materials $100\nLabor $200\nGrand total: $1,250.50'}]),[{amount:'1250.50',page:2,excerpt:'Grand total: $1,250.50'}]);});
+test('rejects deposits, subtotals, ranges, alternatives, invalid amounts and other currencies',()=>{for(const text of ['Subtotal: $500','Deposit: $100','Total: $500–$600','Total: $500 or $600','Total: €500','Total: CAD $500','Total: $1,23','Total: $500.999','Total: -$500','Total: $500 plus tax','Total deposit: $100'])assert.deepEqual(totalCandidates([{page:1,text}]),[],text);});
+test('multiple totals stay separate for human selection',()=>{assert.equal(totalCandidates([{page:1,text:'Total: $500\nTotal: $600'}]).length,2);});
+test('confirmation requires a contractor and valid or explicitly unknown price',()=>{const q={id:1,name:'Test',price:'',pricing:'Not confirmed',items:{}};assert.equal(reviewedQuote(q,true),true);assert.equal(reviewedQuote(q,false),false);assert.equal(reviewedQuote({...q,name:' '},true),false);assert.equal(reviewedQuote({...q,price:'1,000'},true),false);assert.equal(reviewedQuote({...q,price:'1000.00'},true),true);});

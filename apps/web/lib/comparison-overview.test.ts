@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {comparisonOverview,comparisonCsv} from './comparison-overview';
+import {projectTypes} from './project-types';
+import {itemsFor,type WorksheetQuote} from './worksheet';
+import {parseDraft} from './worksheet-draft';
+const quotes:WorksheetQuote[]=[{id:1,name:'A',price:'100.01',pricing:'Estimate',items:{permits:{status:'Excluded',evidence:'Not included'}}},{id:2,name:'B',price:'140.02',pricing:'Fixed price',items:{permits:{status:'Included',evidence:'Included'}}}];
+test('overview compares stated amounts exactly and preserves unknown scope',()=>{const s=comparisonOverview(quotes,'general');assert.equal(s.spread,4001);assert.deepEqual(s.differences.map(i=>i.id),['permits']);assert.equal(s.contractors[0].unreviewed,9);assert.equal(s.pricingModelsDiffer,true);assert.equal(comparisonOverview([{...quotes[0],price:''},quotes[1]],'general').spread,null);});
+test('CSV escapes source quotes and formula injection',()=>{const csv=comparisonCsv([{...quotes[0],name:'=SUM(A1)',items:{permits:{status:'Excluded',evidence:'He said "no", page 2'}}},quotes[1]],'general');assert.ok(csv.includes('"\'=SUM(A1)"'));assert.ok(csv.includes('"He said ""no"", page 2"'));});
+test('every project checklist survives draft import without duplicate keys',()=>{for(const type of projectTypes){const items=itemsFor(type);assert.equal(new Set(items.map(i=>i.id)).size,items.length);const draft={version:1,project:'Test',projectType:type,quotes:quotes.map(q=>({...q,items:Object.fromEntries(items.map(i=>[i.id,{status:'Unreviewed',evidence:''}]))}))};assert.equal(parseDraft(JSON.stringify(draft)).projectType,type);}});

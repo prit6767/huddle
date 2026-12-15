@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.env*
+!.env.example
+*.tsbuildinfo
+out/
+.deployment/
+.dev.vars*
+.wrangler/

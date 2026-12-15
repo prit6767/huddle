@@ -1,0 +1,35 @@
+{
+  "name": "huddle",
+  "account_id": "7609a7963e8ffba9d1f54aee38cf14bf",
+  // Exact bundle downloaded from production before the website cutover.
+  // Kept outside source control; do not substitute the older legacy checkout.
+  "main": "worker/index.mjs",
+  "compatibility_date": "2024-09-23",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "huddle",
+    "database_id": "3cf6ede5-2a60-4630-af82-1b8b417103b6"
+  }],
+  "vars": {
+    "QUOTE_ANALYSIS_ENABLED": "false",
+    "CONTRACT_ANALYSIS_ENABLED": "false",
+    "CONTRACT_REVIEW_APPROVED": "false",
+    "CONTRACT_PRIVACY_APPROVED": "false",
+    "CONTRACT_DAILY_USD": "0",
+    "HUDDLE_PUBLIC_URL": "https://huddle-hq.com",
+    "GOOGLE_PROJECT_NUMBER": "348219080732"
+  },
+  "observability": {"enabled": true},
+  "ratelimits": [
+    {"name":"TOOL_USAGE_LIMITER","namespace_id":"67672028","simple":{"limit":10,"period":60}},{"name":"QUOTE_LIMITER","namespace_id":"67672027","simple":{"limit":5,"period":60}},{"name":"ADMIN_LOGIN_LIMITER","namespace_id":"67672026","simple":{"limit":10,"period":60}}],
+  "workers_dev": true,
+  "routes": [{"pattern": "huddle-hq.com", "custom_domain": true}]
+}
