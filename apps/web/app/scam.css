@@ -1,0 +1,149 @@
+.finder{background:#faf8f5;color:#231e1b;font:400 17px/1.55 Figtree,sans-serif;text-align:left}
+.finder>section,.finder-main{width:min(1140px,90%);margin:auto;padding:52px 0;border-bottom:1px solid #dfd9d0;scroll-margin-top:78px}
+.finder-main{display:grid;grid-template-columns:4fr 5fr;align-items:center;gap:6%;padding:clamp(52px,6vw,96px) 0}
+.finder-main>*{min-width:0}
+.finder .eyebrow,.finder small,.finder button,.finder-row,.finder .attach{display:flex;align-items:center;gap:9px}
+.finder .eyebrow,.finder b{color:#af361b;font:600 13px/1.4 monospace;letter-spacing:.08em;text-transform:uppercase}
+.finder h1{font:700 clamp(54px,6.3vw,91px)/.98 Figtree,sans-serif;letter-spacing:-.065em;margin:20px 0;text-wrap:balance}
+.finder h1.verdict{font-size:clamp(44px,5vw,72px);outline:none}
+.finder h2,.finder h3{font:650 32px/1.15 Figtree,sans-serif;letter-spacing:-.04em;margin:0 0 22px}
+.finder h3{font-size:22px;margin:12px 0}
+.finder p{color:#584f48;margin:8px 0 16px;max-width:69ch}
+.finder-main>div>p{font-size:21px;max-width:37ch}
+.finder small{font-size:14px;color:#655951}
+.finder form,.finder article{border-radius:22px;background:white;border:1px solid #ddd5cf;padding:clamp(18px,2.2vw,32px);box-shadow:0 9px 26px #46291409}
+.finder-row{justify-content:space-between;flex-wrap:wrap;font-size:16px;font-weight:600}
+.finder-row:last-child,.finder details+.go{margin-top:24px}
+.finder label{font-size:20px;letter-spacing:-.03em}
+.finder textarea{display:block;margin:15px 0 10px;width:100%;min-height:172px;resize:vertical;border:1px solid #d9d2cb;border-radius:12px;padding:16px;font:400 17px/1.5 Figtree,sans-serif;color:#211c19;background:#fdfcfb}
+.finder textarea::placeholder{color:#716962}
+.finder button,.finder .attach{font:600 16px/1.3 Figtree,sans-serif;cursor:pointer;min-height:44px}
+.finder .attach{position:relative;overflow:hidden}
+.finder .attach input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+.finder .attach:focus-within,.finder textarea:focus{outline:2px solid #ce4421;outline-offset:2px}
+.finder .go{background:#be3b1b;color:white;border-radius:11px;padding:15px 21px;justify-content:center}
+.finder .go:hover{background:#9e2f14}
+.finder .go:disabled{background:#eee9e4;color:#695f57;cursor:default}
+.finder a,.finder [role=alert]{color:#a33317;text-decoration:underline;text-underline-offset:4px}
+.finder article section{padding:16px 0;border-top:1px solid #eee7df}
+.finder article p:last-child{margin-bottom:0}
+.finder mark,.finder blockquote{background:#ffe7d6;color:#6d2a15;overflow-wrap:anywhere}
+.finder blockquote{padding:16px;border-radius:10px;margin-bottom:18px}
+.finder,.scam-sections .illustration,.scam-sections .start-building-today-root{
+ background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath d='M40 0v80M0 40h80' stroke='%23f3e8e1' stroke-dasharray='8 5'/%3E%3C/svg%3E") center top;
+ isolation:isolate;scroll-margin-top:80px
+}
+.finder-hero{width:min(94%,1100px);margin:auto;text-align:center;padding:clamp(34px,5vh,64px) 0 clamp(48px,7vh,86px)}
+.finder-hero .demo-pill,.sample-pills button,.scam-sections .sample-pills button{
+ display:inline-flex;justify-content:center;align-items:center;gap:8px;background:white;border:1px solid #eae3de;box-shadow:0 3px 7px #42240809;border-radius:40px;color:#493d36;min-height:42px;font:600 14px Figtree,sans-serif;padding:10px 16px;cursor:pointer;transition:transform .18s,background .18s
+}
+.finder-hero .demo-pill{padding:6px 14px 6px 7px;box-shadow:0 6px 14px #4230220e;color:#271f1b}
+.finder-hero .demo-pill b{font:600 13px Figtree,sans-serif;text-transform:none;letter-spacing:0;background:#271f1b;color:white;border-radius:32px;padding:6px 11px}
+.finder-hero h1{font-size:clamp(54px,6.3vw,88px);margin:24px auto 16px;line-height:1.05;letter-spacing:-.06em}
+.finder-hero p{max-width:550px;margin:0 auto 34px;font-size:20px;line-height:1.48;text-wrap:balance}
+.sample-pills{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
+.sample-pills svg,.finder .home-trust svg{color:#c43816}
+.sample-pills button:hover,.finder .demo-pill:hover,.scam-sections .sample-pills button:hover{background:#fff3ed;transform:translateY(-2px)}
+.scam-sections .sample-pills button[aria-pressed=true]{background:#b93718;color:white;border-color:#b93718}
+.scam-sections .sample-pills button[aria-pressed=true] svg{color:white}
+.finder-hero form{max-width:674px;margin:auto;border:1px solid #e3b49e;box-shadow:0 0 0 4px #fff2ea,0 12px 30px #6923050e;padding:17px 20px;border-radius:26px}
+.finder-hero form:focus-within{border-color:#c43c18;box-shadow:0 0 0 4px #ffe4d5,0 12px 30px #6923050e}
+.finder-hero textarea,.finder-hero textarea:focus{min-height:116px;margin:0;background:white;border:none;outline:none;padding:6px;font-size:18px;resize:vertical;box-shadow:none}
+.finder-hero .finder-row:last-child{margin-top:12px}
+.finder .attach{padding:8px 16px;border:1px solid #ddd4cd;border-radius:26px;font-size:15px}
+.finder .attach:hover{background:#fff5ef}
+.finder .go{padding:12px 19px;font-size:15px}
+.finder .home-trust a{text-decoration:none;color:#514841}
+.finder .home-trust{margin-top:28px}
+.scam-label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.finder-main{align-items:start}
+.finder-main>div{background:#fff;padding:20px;border-radius:18px}
+.scam-sections .trusted-by-business-teams-root{padding-block:36px 46px;border-bottom:1px solid var(--line)}
+.scam-sections .trusted-by-business-teams-root p{font-weight:600;margin:0 auto 24px}
+.scam-sections .channel-row{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 38px}
+.scam-sections .channel-row span,.scam-sections strong{display:flex;gap:10px;align-items:center;font-weight:600}
+.scam-sections .channel-row span{font-size:21px;letter-spacing:-.03em}
+.scam-sections small{margin-bottom:15px}
+.scam-sections .scam-stage{background:#fa603b;padding:clamp(20px,5vw,66px);border-radius:24px;margin:30px auto 0;max-width:1000px}
+.scam-window,.recovery{display:grid;grid-template-columns:1fr 1fr;gap:22px;text-align:left}
+.scam-window{background:white;border-radius:16px;gap:0;overflow:hidden;box-shadow:0 10px 24px #66250020}
+.scam-window>div,.scam-sections .recovery article{padding:clamp(22px,3vw,44px)}
+.scam-window>div+div{background:#fff9f4}
+.scam-window blockquote{margin:22px 0;background:#f6f4f2;border-radius:14px 14px 14px 0;padding:18px;overflow-wrap:anywhere}
+.scam-sections mark{background:#ffdfc8;color:#6e200c;border-radius:4px;padding:1px 3px}
+.scam-sections .scam-window button,.scam-sections .feature-pair button,.scam-sections .row-head a{color:#ad3518;font-weight:600;min-height:44px}
+.scam-sections button:hover{text-decoration:underline}
+.scam-sections .sample-pills button:hover{text-decoration:none}
+.scam-sections .feature-pair{display:grid;grid-template-columns:2fr 3fr;align-items:center;text-align:left;gap:8%;max-width:1100px}
+.scam-sections .feature-pair h2{margin:0 0 20px;font-size:clamp(32px,3.5vw,46px)}
+.scam-sections .feature-pair button[aria-pressed]{display:block;text-align:left;border-top:1px solid var(--line);padding:17px 0;color:#675b54;width:100%;font-size:21px}
+.scam-sections .feature-pair button[aria-pressed=true]{color:#241d18}
+.scam-sections .feature-pair button span{display:block;font:400 16px/1.5 Figtree,sans-serif;margin-top:8px;color:#5d524b}
+.scam-sections .illustration{background-color:#faf8f5;border:1px solid var(--line);border-radius:24px;display:grid;place-items:center;padding:36px;min-height:360px}
+.scam-sections .illustration>div{width:min(100%,380px);padding:26px;background:white;border:1px solid #ebe3dc;box-shadow:0 8px 16px #3f20120c;border-radius:16px;overflow-wrap:anywhere}
+.scam-sections .illustration strong{font-size:15px;color:#a63214}
+.scam-sections dl{max-width:840px;margin:auto;text-align:left;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.scam-sections dl div{display:grid;grid-template-columns:1fr 2fr}
+.scam-sections dl div+div{border-top:1px solid var(--line)}
+.scam-sections :is(dt,dd){padding:22px}
+.scam-sections dt{font-weight:600;background:#fff1e9;display:flex;align-items:center}
+.scam-sections .security-built-into-every-root{background:#201b19;color:white;border-radius:24px}
+.scam-sections .security-built-into-every-root :is(svg,small,a){color:#ffab87}
+.scam-sections .security-built-into-every-root a{margin-top:34px}
+.scam-sections :is(.security-built-into-every-root,.bring-your-data-and-tools-root) .channel-row{gap:12px}
+.scam-sections :is(.security-built-into-every-root,.bring-your-data-and-tools-root) .channel-row span{border:1px solid #97867944;padding:14px 20px;border-radius:10px;font-size:17px}
+.scam-sections .recovery article{background:#faf8f6;border:1px solid var(--line);border-radius:16px}
+.scam-sections .controls button{border:1px solid var(--line)}
+.scam-sections .start-building-today-root{border:1px solid var(--line);background-color:#faf8f5}
+@media(prefers-reduced-motion:no-preference){.scam-window,.scam-sections .illustration>div,.scam-sections .recovery article{animation:hud-in .25s ease-out}}
+@media(max-width:960px){
+ .finder-main,.scam-sections .feature-pair{grid-template-columns:1fr;gap:22px;padding-block:34px}
+ .finder-main>div{padding:14px}
+ .scam-sections .illustration{min-height:250px;padding:22px}
+ .scam-sections .feature-pair p{margin-inline:0}
+}
+@media(max-width:720px){
+ .finder-hero{width:91%}
+ .finder-hero p{font-size:17px;margin-bottom:24px}
+ .finder-hero form{padding:12px}
+ .finder-hero textarea{font-size:16px}
+ .finder-hero .home-trust{font-size:12px;gap:9px;flex-wrap:wrap}
+ .sample-pills{display:grid;grid-template-columns:1fr 1fr;max-width:370px;margin:0 auto 16px;gap:7px}
+ .sample-pills button,.scam-sections .sample-pills button{font-size:14px;padding:7px}
+ .finder .go,.finder .attach{padding:10px;font-size:14px}
+ .scam-window,.recovery,.scam-sections dl div{grid-template-columns:1fr}
+ .recovery article+article{display:none}
+ .scam-sections :is(dt,dd){padding:14px}
+ .scam-sections .channel-row{gap:16px}
+ .scam-sections .channel-row span{font-size:16px}
+ .scam-sections .security-built-into-every-root{padding-inline:16px}
+ .scam-sections .scam-stage{padding:10px;border-radius:20px}
+ .scam-sections .faq-layout{display:block}
+ .scam-sections .faq-header{position:static}
+}
+.finder form label{margin:0}
+.finder form .go:disabled{opacity:1;color:#655b54;background:#eee9e4}
+@media(max-width:380px){
+ .finder-hero h1{font-size:14vw}
+ .finder-hero .finder-row:last-child{flex-wrap:nowrap;gap:5px}
+ .finder-hero .go,.finder-hero .attach{padding:9px 7px;gap:4px;font-size:13px;white-space:nowrap}
+ .finder-hero .go svg{display:none}
+ .finder-hero .home-trust{gap:10px 14px}
+ .navigation-root .home-start svg{display:none}
+}
+.finder-hero form[data-drag=true]{position:relative}
+.finder-hero form[data-drag=true]::after{content:"Drop your file or message here";position:absolute;inset:5px;display:grid;place-items:center;background:#fff4ed;color:#9d3116;border:2px dashed #d64723;border-radius:21px;pointer-events:none;font-weight:600}
+.finder-main>div{border:1px solid #eee5df;padding:clamp(18px,2.5vw,32px);border-radius:22px}
+.finder-main .next-action{padding:18px;background:#fff4ec;border-radius:14px;margin:22px 0}
+.finder-main .next-action p{font-size:16px;line-height:1.5;margin:5px 0 12px}
+.finder-main :is(article,.next-action) a{display:inline-flex;gap:6px;align-items:center;font-size:15px;font-weight:600;text-decoration:none}
+.finder-main a:hover{text-decoration:underline}
+.finder-main h2 span{display:inline-grid;place-items:center;vertical-align:middle;width:30px;height:30px;border-radius:50%;font-size:16px;letter-spacing:0;background:#ffe3d5;color:#983213;margin-left:10px}
+.finder-main article blockquote{font-size:16px;background:#f7f4f1;color:#483c35}
+.finder-main .evidence{margin-top:9px;overflow-wrap:anywhere;font-size:16px;line-height:1.65;color:#625850}
+.finder-main mark{padding:2px 0;font-weight:600;box-shadow:0 0 0 2px #ffe7d6;border-radius:2px}
+.finder-main section p{font-size:16px}
+.finder-main .finder-row{justify-content:flex-start;gap:22px}
+.finder-main .finder-row button:not(.go){text-decoration:underline;text-underline-offset:4px}
+@media(min-width:961px){.finder-main{gap:32px;padding-block:50px}.finder-main>div{position:sticky;top:96px}}
+@media(max-width:500px){.finder-main h1.verdict{font-size:40px}.finder-main>div>p{font-size:18px}.finder-main .finder-row{gap:12px}.finder-main h2{font-size:26px}}

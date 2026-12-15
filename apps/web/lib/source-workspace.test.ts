@@ -1,0 +1,6 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {parseSourceWorkspace} from './source-workspace';
+const workspace={version:1,kind:'huddle-source-workspace',projectType:'plumbing',entries:[1,2].map(id=>({quote:{id,name:'Test',price:'500',pricing:'Estimate',items:{}},pages:[{page:1,text:'Total: $500',method:'ocr',confidence:85}],filename:'quote.png',confirmed:true,priceSource:'Page 1'}))};
+test('source restore retains text and provenance but requires fresh confirmation',()=>{const result=parseSourceWorkspace(JSON.stringify(workspace));assert.equal(result.projectType,'plumbing');assert.equal(result.entries[0].pages[0].text,'Total: $500');assert.equal(result.entries[0].confirmed,false);});
+test('source restore rejects oversized, malformed, duplicated and untrusted fields',()=>{for(const value of [{...workspace,entries:[workspace.entries[0],workspace.entries[0]]},{...workspace,entries:workspace.entries.map(e=>({...e,pages:[{page:0,text:'x'}]}))},{...workspace,entries:workspace.entries.map(e=>({...e,preview:'https://example.com'}))}])assert.throws(()=>parseSourceWorkspace(JSON.stringify(value)));assert.throws(()=>parseSourceWorkspace(' '.repeat(2000001)));});

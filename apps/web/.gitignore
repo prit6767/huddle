@@ -1,0 +1,15 @@
+node_modules/
+.next/
+.env*
+!.env.example
+*.tsbuildinfo
+out/
+.deployment/
+.dev.vars*
+.wrangler/
+.agents/
+skills-lock.json
+public/pdf/
+public/ocr/
+next-env.d.ts
+.DS_Store

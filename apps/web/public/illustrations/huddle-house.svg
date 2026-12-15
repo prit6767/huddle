@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" fill="none">
+<title>A paper architectural model of a home</title>
+<defs>
+<linearGradient id="wall" x1="210" y1="450" x2="520" y2="820" gradientUnits="userSpaceOnUse"><stop stop-color="#fffdf6"/><stop offset="1" stop-color="#d9d1c2"/></linearGradient>
+<linearGradient id="side" x1="500" y1="490" x2="740" y2="740" gradientUnits="userSpaceOnUse"><stop stop-color="#c7bda9"/><stop offset="1" stop-color="#9f9d88"/></linearGradient>
+<linearGradient id="roof" x1="300" y1="260" x2="720" y2="500" gradientUnits="userSpaceOnUse"><stop stop-color="#ff794e"/><stop offset=".5" stop-color="#e84d2a"/><stop offset="1" stop-color="#a72f1c"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#71867b"/><stop offset="1" stop-color="#233f35"/></linearGradient>
+<filter id="shadow" x="-30%" y="-30%" width="170%" height="180%"><feGaussianBlur stdDeviation="15"/></filter>
+</defs>
+<ellipse cx="440" cy="882" rx="284" ry="55" fill="#342e2420" filter="url(#shadow)"/>
+<path d="M79 812 424 695 749 809 413 949Z" fill="#c7c7af"/>
+<path d="m79 812 334 119 336-122v18L413 950 79 830Z" fill="#a3ab94"/>
+<path d="m174 493 231-83 228 87v304L405 886 174 795Z" fill="url(#wall)"/>
+<path d="m405 512 228-15v304l-228 85Z" fill="url(#side)"/>
+<path d="m174 493 115-197 116 216v374L174 795Z" fill="url(#wall)"/>
+<path d="m289 296 234-82 161 286-267 100Z" fill="#722b20"/>
+<path d="m289 275 234-81 169 296-267 98Z" fill="url(#roof)"/>
+<path d="m289 275 136 313-27-11-111-255-116 195-31-9Z" fill="#ff8b64"/>
+<path d="m289 275 136 313 267-98-8 17-267 100-140-314Z" fill="#b33d26"/>
+<g stroke="#ffc0a1" stroke-opacity=".32" stroke-width="2"><path d="m316 306 235-82M329 336l240-84M343 366l242-86M357 397l246-88M371 428l249-89M384 459l254-91M399 490l257-94M412 521l262-95M426 552l263-96"/><path d="m342 258 138 312M395 240l139 309M449 220l141 308"/></g>
+<path d="m525 250 43-15 32 17-42 17Z" fill="#ded2bd"/><path d="m525 250 33 19v106l-33-15Z" fill="#f5e8d2"/><path d="m558 269 42-17v105l-42 18Z" fill="#b9a890"/><path d="m532 249 24-8 29 14-24 8Z" fill="#50473d"/>
+<path d="m222 565 71 26v120l-71-26Z" fill="#b8ae9c"/><path d="m228 574 59 22v104l-59-21Z" fill="url(#glass)"/><path d="m256 585v104m-28-64 59 22" stroke="#f8f0df" stroke-width="6"/>
+<path d="m315 599 66 24v119l-66-23Z" fill="#b8ae9c"/><path d="m321 608 54 20v103l-54-19Z" fill="url(#glass)"/><path d="m347 618v104m-26-64 54 20" stroke="#f8f0df" stroke-width="6"/>
+<path d="m291 414 33 74-66-24Z" fill="#6f8172" stroke="#fff6e6" stroke-width="7"/>
+<path d="m453 623 67-24v161l-67 25Z" fill="#182f28"/><path d="m460 629 53-19v147l-53 19Z" fill="#3d5946"/><path d="m468 639 37-13v60l-37 13Z" fill="#8b9c87"/><circle cx="505" cy="721" r="3" fill="#e5bd76"/>
+<path d="m547 590 57-21v95l-57 21Z" fill="#ebe3ce"/><path d="m553 595 45-17v80l-45 17Z" fill="url(#glass)"/><path d="m576 587v79m-23-31 45-17" stroke="#ded8c4" stroke-width="5"/>
+<path d="m444 783 85-31 14 10-85 33Z" fill="#ded8c7"/><path d="m458 795 85-33v13l-85 33Z" fill="#b0ab98"/><path d="m454 811 89-32 48 20-89 33Z" fill="#e8dfce"/>
+<path d="m499 832 92-33 75 26-102 38Z" fill="#eee5d6"/>
+<g fill="#556c4d"><ellipse cx="189" cy="784" rx="37" ry="29"/><ellipse cx="166" cy="772" rx="25" ry="34"/><ellipse cx="626" cy="793" rx="31" ry="25"/></g>
+<g fill="#879471"><ellipse cx="183" cy="758" rx="24" ry="27"/><ellipse cx="615" cy="775" rx="25" ry="24"/></g>
+<path d="m102 819 64-23M117 829l65-23M132 839l65-23" stroke="#f6f4e2" stroke-width="2"/>
+<text x="354" y="924" fill="#52614d" font-family="monospace" font-size="10" transform="rotate(19 354 924)">HUDDLE / HOME STUDY № 01</text>
+</svg>

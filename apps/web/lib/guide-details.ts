@@ -1,0 +1,20 @@
+export const guideDetails:Record<string,{answer:string;example:string;rows:[string,string,string][];question:string}>={
+ 'compare-contractor-quotes':{
+  answer:'Compare contractor quotes by matching the work and quantities first, then checking materials, exclusions, allowances, payment terms and warranties. Keep unknown costs separate from stated totals. Ask each contractor to resolve missing details in a revised written quote before deciding.',
+  example:'Fictional example: Quote A states $12,000 but says nothing about disposal. Quote B states $12,800 and includes disposal. The stated difference is $800. You cannot conclude that A is $800 better value until the disposal scope is clarified; do not add an invented disposal cost to A.',
+  rows:[['Work and quantities','Same rooms, areas and quantities','Please confirm the areas and quantities covered.'],['Products and installation','Model, specification and installation scope','Does this include the same product and installation work?'],['Removal and permits','Explicit wording, including general conditions','Is this included in the stated total or priced separately?'],['Conditional costs','Allowances, unit prices and approval process','What could change the total, and how do I approve it?'],['Timing and warranty','Written dates, assumptions and coverage','Please clarify the schedule and warranty terms.']],
+  question:'Does your total cover the attached scope checklist? Please identify exclusions, allowances, optional work and any costs still to be confirmed.'
+ },
+ 'understanding-allowances':{
+  answer:'An allowance is a budgeted amount for a defined part of the work. It may already be included in the quoted total. Record what it covers and how differences are charged or credited; an allowance does not by itself establish a guaranteed final price.',
+  example:'Fictional example: a $20,000 quote includes a $2,000 materials allowance. If the selected materials cost $2,600 and the written terms pass through that difference without other charges, the difference is $600, giving $20,600. This arithmetic applies only to those assumptions. Delivery, tax, labor or markups may be treated differently; ask before using the figure as a final price.',
+  rows:[['Allowance amount','Amount and whether it is in the total','Is this already included in the quoted total?'],['Coverage','Materials, installation, delivery and tax','Exactly which costs does the allowance cover?'],['Overages','Calculation and written approval','How are extra costs approved and calculated?'],['Underspend','Credits and unused allowance terms','What happens if the final selection costs less?']],
+  question:'Please confirm what this allowance covers, whether it is included in the total, and how any difference, markup or credit will appear in the revised quote.'
+ },
+ 'missing-scope':{
+  answer:'An excluded item is expressly left out of a quote. A not-specified item has no clear answer in the document. Read the whole quote and attachments before assigning a status, then ask for written clarification rather than treating silence as an exclusion.',
+  example:'Fictional example: “Debris removal included” supports Included. “Debris removal by owner” supports Excluded from the contractor’s work. No disposal wording supports Not specified after checking the full document. “Site work as needed” is too vague to settle disposal on its own and should remain Unclear.',
+  rows:[['Included','Explicit statement of coverage','Keep the wording and page reference.'],['Excluded','Explicit statement leaving the item out','Ask who handles it and whether there is a separate price.'],['Not specified','No statement found after full review','Ask whether the total includes the item.'],['Unclear','Ambiguous or conflicting wording','Ask for precise replacement wording.'],['Unreviewed','You have not checked the item yet','Review before treating it as known.']],
+  question:'Does the quoted total include this item? If it does, please add that to the scope. If it does not, please identify who is responsible and any separate charge.'
+ }
+};
