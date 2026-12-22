@@ -8,10 +8,12 @@ export function validateLocalDocument(name:string,size:number){
  return /\.pdf$/i.test(name)?'pdf':'image';
 }
 export async function readLocalDocument(file:File,onProgress:(message:string)=>void,signal:AbortSignal):Promise<SourcePage[]>{
+ signal.throwIfAborted();
  const format=validateLocalDocument(file.name,file.size);
  if(format==='text'){
   if(file.size>480000)throw Error('Use a shorter text file of up to 120,000 characters.');
   const text=await file.text();
+  signal.throwIfAborted();
   if(/[\u0000\uFFFD]/.test(text))throw Error('Use a UTF-8 text file or paste the wording instead.');
   if(text.length>120000)throw Error('Use up to 120,000 characters at a time.');
   return [{page:1,text,method:'text'}];
@@ -26,6 +28,6 @@ export async function readLocalDocument(file:File,onProgress:(message:string)=>v
  const ctx=canvas.getContext('2d');if(!ctx){bitmap.close();throw Error('Image reading is unavailable. Paste the text instead.');}
  ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
  let ocr:Awaited<ReturnType<typeof createLocalOcr>>|undefined;
- try{ocr=await createLocalOcr(signal,onProgress);const result=await ocr.read(canvas);if(result.text.length>200000)throw Error('This image contains too much text. Crop to the quote and try again.');return [{page:1,...result,method:'ocr'}];}
+ try{ocr=await createLocalOcr(signal,onProgress);const result=await ocr.read(canvas);if(result.text.length>200000)throw Error('This image contains too much text. Crop the image and try again.');return [{page:1,...result,method:'ocr'}];}
  finally{try{await ocr?.close();}finally{canvas.width=canvas.height=0;}}
 }

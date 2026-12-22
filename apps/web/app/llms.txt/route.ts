@@ -3,27 +3,12 @@ import {contractPosts} from '@/lib/contract-posts';
 export const dynamic='force-static';
 export function GET(){return new Response(`# Huddle
 
-> Free on-device scam checker for texts, emails and screenshots. Huddle flags common English scam patterns. It cannot verify senders or websites and never guarantees safety.
+> Huddle is a multilingual AI chatbot. Free hosted chat has usage limits and may be unavailable. Users can connect a personal Claude or Mistral key. Provider charges may apply.
 
-Huddle scans PDFs, images, plain text files and pasted text locally, simplifies common phrases and flags wording to check. Automatic AI interpretation is disabled. Huddle does not provide legal advice, determine enforceability, or recommend signing. Examples are fictional. Private document text is not published here. This index is a convenience for readers and tools, not an indexing requirement.
-
-## Scam checker
-- [Check a message](${siteUrl}/)
-- [How it works](${siteUrl}/how-it-works)
-- [Reading guides](${siteUrl}/blog)
-
-## Contract tools
-- [Lease scanner](${siteUrl}/scan/lease)
-- [Employment agreement scanner](${siteUrl}/scan/employment)
-- [Subscription renewal scanner](${siteUrl}/scan/subscription)
-- [Unexpected fee scanner](${siteUrl}/scan/fees)
-- [Contract reader](${siteUrl}/contract-reader)
-- [Contract version comparison](${siteUrl}/compare-contracts)
-- [Methodology](${siteUrl}/methodology)
+- [Chat](${siteUrl}/)
+- [How chat works](${siteUrl}/how-it-works)
 - [Privacy](${siteUrl}/privacy)
-- [Editorial policy](${siteUrl}/editorial-policy)
-- [Contract categories](${siteUrl}/contracts)
-- [Complete fictional example](${siteUrl}/contract-examples)
+- [Terms](${siteUrl}/terms)
 
 ## Original reading articles
 ${contractPosts.map(p=>`- [${p.title}](${siteUrl}/blog/${p.slug}): ${p.description}`).join('\n')}

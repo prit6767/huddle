@@ -2,11 +2,12 @@
 import { toolEvents } from "@/lib/tool-events";
 import { z } from "zod";
 const statsSchema = z.object({
+  chat:z.object({visitors:z.number(),sent:z.number(),answered:z.number(),daily:z.array(z.object({day:z.string(),users:z.number()}))}).optional(),
   funnel: z
     .object({
       visitors: z.number(),
       trackedVisitors: z.number().optional(),
-      visible: z.number().optional(), active: z.number().optional(), started: z.number().optional(),
+      measurable: z.number().optional(), visible: z.number().optional(), active: z.number().optional(), started: z.number().optional(),
       sources: z.number(),
       reports: z.number(),
       returningVisitors: z.number(),
@@ -150,7 +151,7 @@ import {
 
 const pages = [
   ["Overview", LayoutDashboard],
-  ["Scanner", ScanLine],
+  ["Chat", ScanLine],
   ["Audience", Users],
   ["Acquisition", Compass],
   ["Engagement", MousePointer2],
@@ -262,7 +263,7 @@ function List({
 }
 const series = [
   "Visitors",
-  "Scanner users",
+  "Chat users",
   "Page loads",
   "Distinct IPs",
   "All tools",
@@ -280,9 +281,9 @@ function daily(d: Stats) {
         day < d.visitors.trackingStarted
           ? undefined
           : (d.visitors.daily.find((r) => r.day === day)?.visitors ?? 0),
-        !d.contracts?.daily || day < "2026-12-13"
+        !d.chat?.daily
           ? undefined
-          : (d.contracts.daily.find((r) => r.day === day)?.users ?? 0),
+          : (d.chat.daily.find((r) => r.day === day)?.users ?? 0),
         day < d.trackingStarted ? undefined : (loads.get(day) ?? 0),
         !d.ipVisitors?.enabled || day < "2026-12-09"
           ? undefined
@@ -430,22 +431,22 @@ function Trend({ d, initial = 0 }: { d: Stats; initial?: number }) {
   );
 }
 function Funnel({ d }: { d: Stats }) {
-  const f = d.funnel;
-  const base=f?.trackedVisitors??f?.visitors??0;
+  const f = d.chat;
+  const base=f?.visitors??0;
   return (
-    <Panel title="Scan conversion" action={<Percent size={17} />}>
+    <Panel title="Chat conversion" action={<Percent size={17} />}>
       {f ? (
         <>
-          <strong className="dash-value">{pct(f.reports, base)}</strong>
+          <strong className="dash-value">{pct(f.answered, base)}</strong>
           <p>
-            {number(f.reports)} of {number(base)} visiting browsers
-            completed a scan. {d.since<"2026-12-13"&&"Conversion starts Dec 13, 2026."}
+            {number(f.answered)} of {number(base)} visiting browsers
+            received a chat reply.
           </p>
           {(
             [
               ["Visited Huddle", base],
-              ["Added a document", f.sources],
-              ["Completed a scan", f.reports],
+              ["Sent a message", f.sent],
+              ["Received a reply", f.answered],
             ] as Items
           ).map(([name, n], i) => (
             <div key={name} className="dash-stage">
@@ -464,15 +465,15 @@ function Funnel({ d }: { d: Stats }) {
             </div>
           ))}
           <p>
-            {f.sources
-              ? number(f.sources - f.reports) +
-                " added a document without completing a scan."
-              : "No documents were read in this period."}
+            {f.sent
+              ? number(f.sent - f.answered) +
+                " sent a message without a recorded reply."
+              : "No submitted content was recorded in this period."}
           </p>
           <details>
             <summary>How conversion works</summary>
             <p>
-              Counts distinct browsers visiting during the selected period from Dec 13, 2026 onward. Earlier visits appear in audience totals only. Steps can span sessions.
+              Counts distinct browsers visiting during the selected period with a recorded public visit. Steps can span sessions. Missing events and date boundaries affect totals. Older chat events recorded submissions only on success.
             </p>
           </details>
         </>
@@ -607,7 +608,7 @@ export function AdminConsole() {
         label,
         d?.outcomes.find((o) => o.event === key)?.users ?? 0,
       ])
-      .sort((a, b) => b[1] - a[1]);
+      .sort((a, b) => prefix==="checker_" ? 0 : b[1] - a[1]);
   const countries: Items = d
     ? aggregate(d.rows, "country").map(([key, n]) => {
         let label = key;
@@ -623,8 +624,11 @@ export function AdminConsole() {
     const add = (label: string, n?: number | string) =>
       rows.push(["period", "", label, n ?? "unavailable"]);
     if ([0, 1, 2, 5, 7].includes(idx)) {
+      add("chat_users",d.chat?.answered);
       add("scanner_users", d.contracts?.users);
       add("visible_browsers", f?.visible);
+      add("visibility_eligible_ids",f?.measurable);
+      if(f?.measurable!=null&&f.visible!=null)add("visibility_unknown",Math.max(0,f.measurable-f.visible));
       add("active_browsers", f?.active);
       add("input_browsers", f?.started);
       add("visiting_browsers", d.visitors.total);
@@ -683,9 +687,9 @@ export function AdminConsole() {
   const metricCards = d
     ? [
         {
-          name: "Scanner users",
-          value: number(d.contracts?.users),
-          hint: "Completed a qualifying scan",
+          name: "Chat users",
+          value: number(d.chat?.answered),
+          hint: "Received a chat reply",
           icon: ScanLine,
           page: 1,
         },
@@ -697,9 +701,9 @@ export function AdminConsole() {
           page: 2,
         },
         {
-          name: "Scan conversion",
-          value: f ? pct(f.reports, (f.trackedVisitors ?? f.visitors)) : "—",
-          hint: d.since<"2026-12-13"?"Visits since Dec 13, 2026":"Share of visiting browsers",
+          name: "Chat conversion",
+          value: d.chat ? pct(d.chat.answered,d.chat.visitors) : "—",
+          hint: "Share of visiting browsers",
           icon: Percent,
           page: 1,
         },
@@ -733,8 +737,8 @@ export function AdminConsole() {
             </button>
           ))}
         </nav>
-        <a href="/review" className="dash-open">
-          Open scanner
+        <a href="/" className="dash-open">
+          Open chat
           <ArrowUpRight size={16} />
         </a>
       </aside>
@@ -860,10 +864,10 @@ export function AdminConsole() {
                     </Panel>
                   </div>
                   <EngagementSummary funnel={f}/>
-                  <Panel title="Counting scanner users">
+                  <Panel title="Counting chat users">
                     <p>
-                      Since December 13, 2026, a browser counts once per period
-                      after it displays a qualifying scan. Uploads alone, demo
+                      A visiting browser counts once per period
+                      after sending a qualifying message and displaying a reply. Uploads alone, demo
                       activity and excluded owner browsers stay separate.
                       Browsers and IP addresses cannot identify individual
                       people.
@@ -878,13 +882,14 @@ export function AdminConsole() {
                     <Funnel d={d} />
                   </div>
                   <div className="dash-pair">
-                    <Panel title="Before the scan">
+                    <Panel title="Entry activity">
                       <List items={actions("entry_")} />
                       <p>
-                        Pasted text skips file confirmation. These groups can
+                        Input alone does not count as a chat. These groups can
                         overlap.
                       </p>
                     </Panel>
+                    <Panel title="Chat activity"><List items={actions("chat_")}/><p>Distinct browsers per action. Sending alone does not count as receiving a reply.</p></Panel>
                     <Panel title="Document actions">
                       <List items={actions("contract_")} />
                       <p>
@@ -968,7 +973,7 @@ export function AdminConsole() {
                 <>
                   <EngagementSummary funnel={f}/>
                   <div className="dash-pair">
-                    <Panel title="Scanner activity">
+                    <Panel title="Historical scanner activity">
                       <List items={actions("contract_")} />
                     </Panel>
                     <Panel title="Entry activity">
@@ -992,7 +997,7 @@ export function AdminConsole() {
                         {number(d.toolUsers.total)}
                       </strong>
                       <p>
-                        Unique browsers completing a scan, version comparison,
+                        Unique browsers receiving a reply or completing a scan, version comparison,
                         quote comparison, worksheet report or deposit
                         calculation in this period.
                       </p>
@@ -1192,10 +1197,11 @@ const PUBLISHED = [
   ["/examples", "Fictional roofing example"],
 ];
 
-function EngagementSummary({funnel:f}:{funnel?:{visible?:number;active?:number;started?:number}}){
+function EngagementSummary({funnel:f}:{funnel?:{measurable?:number;visible?:number;active?:number;started?:number}}){
  if(f?.visible==null||f.active==null||f.started==null)return null;
  return <Panel title="Visitor engagement">
-  <List items={[[ "Visible public page",f.visible ],["Interacted",f.active],["No interaction recorded",Math.max(0,f.visible-f.active)],["Typed, pasted or chose a file",f.started]]}/>
-  <p>Distinct browsers since Dec 14, 2026 within the selected dates. A click, tap, key press or mouse wheel counts as interaction. Demo pages are excluded. Input can overlap with other activity.</p>
+  {f.measurable!=null&&<p>Of {f.measurable} visitor IDs recorded by the server, {f.visible} confirmed a visible page. Visibility is unknown for {Math.max(0,f.measurable-f.visible)}.</p>}
+  <List items={[[ "Confirmed visible in browser",f.visible ],["Interacted",f.active],["No interaction recorded",Math.max(0,f.visible-f.active)],["Entered text, chose a file or sent a chat",f.started]]}/>
+  <p>Distinct browser IDs within the selected dates from Dec 14, 2026 onward. Visibility requires a browser event, including a recorded interaction or input. Blocked scripts, missing cookies, early exits and automated traffic can leave visits unconfirmed. Demo pages do not send engagement events. Earlier scam checker input was not tracked.</p>
  </Panel>
 }

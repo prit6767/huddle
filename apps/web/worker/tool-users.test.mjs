@@ -1,4 +1,4 @@
-import {conversionFunnel} from './console.mjs';
+import {chatStats,conversionFunnel} from './console.mjs';
 import {visitorIdentity,recordVisitor} from './visitors.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -87,8 +87,8 @@ test('conversion counts distinct visiting browsers with a real source and report
    await recordToolUser(env,id,first,'contract_scanned');
    await recordToolUser(env,id,second,'contract_scanned');
  }
- assert.deepEqual(await conversionFunnel(env,'2026-12-13'),{visitors:4,trackedVisitors:4,visible:2,active:1,started:1,sources:2,reports:1,returningVisitors:1});
- assert.deepEqual(await conversionFunnel(env,'2026-12-14'),{visitors:1,trackedVisitors:1,visible:0,active:0,started:0,sources:0,reports:0,returningVisitors:0});
+ assert.deepEqual(await conversionFunnel(env,'2026-12-13'),{visitors:4,trackedVisitors:4,measurable:1,visible:0,active:0,started:0,sources:2,reports:1,returningVisitors:1});
+ assert.deepEqual(await conversionFunnel(env,'2026-12-14'),{visitors:1,trackedVisitors:1,measurable:1,visible:0,active:0,started:0,sources:0,reports:0,returningVisitors:0});
 });
 
 test('historical user rows and incidental activity cannot enter the stricter totals',async()=>{
@@ -114,4 +114,35 @@ test('visitors before launch stay in audience totals but out of scanner conversi
  assert.equal(f.trackedVisitors,1);
  assert.equal(f.reports,1);
  assert.equal(f.sources,1);
+});
+
+test('a real scam check requires its own submission and deduplicates across scanners',async()=>{
+ const env=database(), origin='https://huddle-hq.com';
+ const headers={origin,'user-agent':'Mozilla/5.0','sec-fetch-site':'same-origin','sec-fetch-dest':'empty',cookie:'__Host-huddle-visitor=11111111-1111-4111-8111-111111111111'};
+ const post=event=>toolUse(new Request(origin+'/api/analytics/tool-use',{method:'POST',headers:{...headers,'x-huddle-event':event}}),env);
+ const hash=visitorIdentity(new Request(origin,{headers})).hash;
+ await recordVisitor(env,hash);
+ await post('demo_interacted');
+ await post('contract_read');
+ assert.equal((await post('scam_checked')).status,409);
+ assert.equal((await toolUserStats(env,'2026-01-01')).total,0);
+ for(const event of ['entry_upload','scam_submitted','scam_checked','scam_checked','contract_scanned'])assert.equal((await post(event)).status,204);
+ const f=await conversionFunnel(env,'2026-01-01');
+ assert.deepEqual([f.visible,f.active,f.started,f.sources,f.reports],[1,1,1,1,1]);
+ assert.equal((await toolUserStats(env,'2026-01-01')).total,1);
+});
+test('chat counts submissions before replies and excludes failed attempts from completions',async()=>{
+ const env=database(),date=day('2026-12-21'), since='2026-12-20';
+ for(const id of ['a','b','c'])await recordVisitor(env,id,date);
+ await recordToolUser(env,'a',date,'entry_visible');
+ await recordToolUser(env,'a',date,'entry_paste');
+ for(const id of ['a','b'])await recordToolUser(env,id,date,'chat_sent');
+ await recordToolUser(env,'c',date,'demo_interacted');
+ assert.equal((await toolUserStats(env,since)).total,0);
+ await recordToolUser(env,'a',date,'chat_answered');
+ await recordToolUser(env,'a',date,'chat_answered');
+ const f=await conversionFunnel(env,since);
+ assert.deepEqual([f.visible,f.active,f.started],[2,2,2]);
+ assert.deepEqual(await chatStats(env,since),{visitors:3,sent:2,answered:1,daily:[{day:'2026-12-21',users:1}]});
+ assert.equal((await toolUserStats(env,since)).total,1);
 });

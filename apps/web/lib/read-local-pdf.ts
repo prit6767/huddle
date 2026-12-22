@@ -12,7 +12,7 @@ export async function readLocalPdf(file:File,onProgress:(page:number,total:numbe
  const abort=()=>{void task.destroy();};signal.addEventListener('abort',abort,{once:true});
  let ocr:Awaited<ReturnType<typeof createLocalOcr>>|undefined;let scanned=0;let ocrPage=0;
  try{
-  const doc=await task.promise;if(doc.numPages>40)throw Error('This PDF has more than 40 pages. Split it into a shorter quote, or paste the relevant text.');
+  const doc=await task.promise;if(doc.numPages>40)throw Error('This PDF has more than 40 pages. Split it into smaller files, or paste the relevant text.');
   const pages:SourcePage[]=[];let count=0;
   for(let page=1;page<=doc.numPages;page++){
    if(signal.aborted)throw Error('Reading canceled.');
@@ -28,7 +28,7 @@ export async function readLocalPdf(file:File,onProgress:(page:number,total:numbe
     const render=p.render({canvas,viewport});const stop=()=>render.cancel();signal.addEventListener('abort',stop,{once:true});
     try{await render.promise;result={page,...await ocr.read(canvas),method:'ocr'};}finally{signal.removeEventListener('abort',stop);canvas.width=canvas.height=0;}
    }
-   count+=result.text.length;if(count>200000)throw Error('This document contains too much text. Split it into smaller quotes.');
+   count+=result.text.length;if(count>200000)throw Error('This document contains too much text. Split it into smaller files.');
    pages.push(result);onProgress(page,doc.numPages);p.cleanup();
   }
   return pages;

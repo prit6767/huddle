@@ -9,7 +9,7 @@ import {toolUserStats,toolOutcomeStats} from './tool-users.mjs';
 import {visitorStats} from './visitors.mjs';
 import { createHash, timingSafeEqual } from 'node:crypto';
 
-export const PUBLIC_PAGES = [...Object.keys(landings).map(k=>'/scan/'+k),'/blog','/contract-reader','/compare-contracts','/editorial-policy',...contractPosts.map(p=>'/blog/'+p.slug),'/contract-examples','/review','/compare-versions','/quote-demo','/contracts',...Object.keys(contractTypes).map(x=>`/contracts/${x}`),'/terms','/demo', '/', '/compare/hvac-quotes', '/compare/roofing-quotes', '/tools', '/tools/quote-worksheet', '/examples', '/compare', '/guides', '/how-it-works', '/methodology', '/about', '/privacy', '/guides/compare-contractor-quotes', '/guides/understanding-allowances', '/guides/missing-scope'];
+export const PUBLIC_PAGES = [...Object.keys(landings).map(k=>'/scan/'+k),'/chat','/scam-checker','/blog','/contract-reader','/compare-contracts','/editorial-policy',...contractPosts.map(p=>'/blog/'+p.slug),'/contract-examples','/review','/compare-versions','/quote-demo','/contracts',...Object.keys(contractTypes).map(x=>`/contracts/${x}`),'/terms','/demo', '/', '/compare/hvac-quotes', '/compare/roofing-quotes', '/tools', '/tools/quote-worksheet', '/examples', '/compare', '/guides', '/how-it-works', '/methodology', '/about', '/privacy', '/guides/compare-contractor-quotes', '/guides/understanding-allowances', '/guides/missing-scope'];
 export const privateHeaders = {'Cache-Control':'private, no-store', 'Vary':'Authorization', 'X-Robots-Tag':'noindex, nofollow', 'X-Content-Type-Options':'nosniff'};
 export function authorized(request, env) {
   if (!env.HUDDLE_ADMIN_USER || !env.HUDDLE_ADMIN_PASS) return false;
@@ -50,21 +50,38 @@ export async function consoleStats(request, env) {
   if(![7,30,90].includes(days))return Response.json({error:'Choose 7, 30, or 90 days.'},{status:400,headers:privateHeaders});
   const since=new Date(Date.now()-(days-1)*86400000).toISOString().slice(0,10);
   const result=await env.DB.prepare('SELECT day,path,channel,country,views FROM homeowner_daily WHERE day >= ?1 ORDER BY day').bind(since).all();
-  return Response.json({funnel:await conversionFunnel(env,since),feedback:await feedbackStats(env,since),contracts:await contractAdminStats(env,since),days,since,updatedAt:new Date().toISOString(),rows:result.results,visitors:await visitorStats(env,since),ipVisitors:await ipVisitorStats(env,since),toolUsers:await toolUserStats(env,since),outcomes:await toolOutcomeStats(env,since),measurement:'Document page loads, not unique visitors. Internal client-side navigation is not counted. Known bots and privacy opt-outs are excluded; detection is imperfect.',trackingStarted:'2026-12-06',services:{analytics:'connected',extraction:'local text reading; paid AI disabled',projects:'device-only drafts and exports',searchConsole:'not connected'}},{headers:privateHeaders});
+  return Response.json({funnel:await conversionFunnel(env,since),chat:await chatStats(env,since),feedback:await feedbackStats(env,since),contracts:await contractAdminStats(env,since),days,since,updatedAt:new Date().toISOString(),rows:result.results,visitors:await visitorStats(env,since),ipVisitors:await ipVisitorStats(env,since),toolUsers:await toolUserStats(env,since),outcomes:await toolOutcomeStats(env,since),measurement:'Document page loads, not unique visitors. Internal client-side navigation is not counted. Known bots and privacy opt-outs are excluded; detection is imperfect.',trackingStarted:'2026-12-06',services:{analytics:'connected',extraction:'local text reading; paid AI disabled',projects:'device-only drafts and exports',searchConsole:'not connected'}},{headers:privateHeaders});
 }
 
 export async function conversionFunnel(env,since){
   const [funnel]=await env.DB.batch([env.DB.prepare(`
-    WITH visits AS (SELECT visitor_hash,MAX(CASE WHEN day>='2026-12-13' THEN 1 END) AS tracked,COUNT(DISTINCT day) AS days FROM homeowner_visitors_daily WHERE day>=?1 GROUP BY visitor_hash),
+    WITH visits AS (SELECT visitor_hash,MAX(CASE WHEN day>='2026-12-13' THEN 1 END) AS tracked,MAX(CASE WHEN day>='2026-12-14' THEN 1 END) AS measurable,COUNT(DISTINCT day) AS days FROM homeowner_visitors_daily WHERE day>=?1 GROUP BY visitor_hash),
     actions AS (SELECT visitor_hash,
-      MAX(CASE WHEN event IN ('entry_visible','entry_active') THEN 1 END) AS visible,
-      MAX(CASE WHEN event='entry_active' THEN 1 END) AS active,
-      MAX(CASE WHEN event IN ('entry_upload','entry_paste') THEN 1 END) AS started,
-      MIN(CASE WHEN day>='2026-12-13' AND event IN ('contract_read','contract_scanned') THEN day END) AS added,
-      MAX(CASE WHEN day>='2026-12-13' AND event='contract_scanned' THEN day END) AS opened
+      MAX(CASE WHEN day>='2026-12-14' AND event IN ('checker_visible','entry_visible','entry_active','entry_upload','entry_paste','chat_sent','chat_answered','scam_submitted','scam_checked') THEN 1 END) AS visible,
+      MAX(CASE WHEN day>='2026-12-14' AND event IN ('entry_active','entry_upload','entry_paste','chat_sent','chat_answered','scam_submitted','scam_checked') THEN 1 END) AS active,
+      MAX(CASE WHEN day>='2026-12-14' AND event IN ('entry_upload','entry_paste','chat_sent','chat_answered') THEN 1 END) AS started,
+      MIN(CASE WHEN day>='2026-12-13' AND event IN ('contract_read','contract_scanned','scam_submitted','scam_checked') THEN day END) AS added,
+      MAX(CASE WHEN day>='2026-12-13' AND event IN ('contract_scanned','scam_checked') THEN day END) AS opened
       FROM homeowner_tool_outcomes_daily WHERE day>=?1 GROUP BY visitor_hash)
-    SELECT COUNT(*) AS visitors,COUNT(tracked) AS trackedVisitors,COUNT(visible) AS visible,COUNT(active) AS active,COUNT(started) AS started,COUNT(CASE WHEN tracked=1 THEN added END) AS sources,COUNT(CASE WHEN tracked=1 AND opened>=added THEN 1 END) AS reports,
+    SELECT COUNT(*) AS visitors,COUNT(tracked) AS trackedVisitors,COUNT(measurable) AS measurable,COUNT(CASE WHEN measurable=1 THEN visible END) AS visible,COUNT(CASE WHEN measurable=1 THEN active END) AS active,COUNT(CASE WHEN measurable=1 THEN started END) AS started,COUNT(CASE WHEN tracked=1 THEN added END) AS sources,COUNT(CASE WHEN tracked=1 AND opened>=added THEN 1 END) AS reports,
       COUNT(CASE WHEN days>1 THEN 1 END) AS returningVisitors
     FROM visits LEFT JOIN actions USING(visitor_hash)`).bind(since)]);
   return funnel.results[0];
+}
+
+export async function chatStats(env,since){
+  const [totals,daily]=await env.DB.batch([
+    env.DB.prepare(`WITH visitors AS (
+      SELECT DISTINCT visitor_hash FROM homeowner_visitors_daily WHERE day>=?1
+    ), steps AS (
+      SELECT visitor_hash, MIN(CASE WHEN event='chat_sent' THEN day END) AS sent,
+        MAX(CASE WHEN event='chat_answered' THEN day END) AS answered
+      FROM homeowner_tool_outcomes_daily WHERE day>=?1 AND event IN ('chat_sent','chat_answered')
+      GROUP BY visitor_hash
+    ) SELECT COUNT(*) AS visitors, COUNT(sent) AS sent,
+      COUNT(CASE WHEN answered>=sent THEN 1 END) AS answered
+      FROM visitors LEFT JOIN steps USING(visitor_hash)`).bind(since),
+    env.DB.prepare("SELECT day,COUNT(DISTINCT visitor_hash) AS users FROM homeowner_tool_outcomes_daily WHERE day>=?1 AND event='chat_answered' GROUP BY day ORDER BY day").bind(since)
+  ]);
+  return {...totals.results[0],daily:daily.results};
 }

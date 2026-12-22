@@ -1,5 +1,6 @@
 import type {ToolEvent} from './tool-events';
 // Send only fixed action names. A completed scan must follow its source, even on slow connections.
+declare global {interface Window {huddleVisible?:Promise<boolean>}}
 const sent=new Set<ToolEvent>();
 const pending=new Map<ToolEvent,Promise<boolean>>();
 let currentDay='';
@@ -11,18 +12,22 @@ export function trackToolUse(event:ToolEvent='tool_used'):Promise<boolean>{
  const existing=pending.get(event);
  if(existing)return existing;
  const prerequisite=event==='contract_scanned'?trackToolUse('contract_read'):Promise.resolve(true);
+ const early=event==='entry_visible'?window.huddleVisible:undefined;
+ if(early)delete window.huddleVisible;
  const task=prerequisite.then(async ready=>{
+  if(early&&await early){if(currentDay===day)sent.add(event);return true;}
   if(!ready)return false;
   const send=()=>fetch('/api/analytics/tool-use',{method:'POST',headers:{'X-Huddle-Event':event},credentials:'same-origin',keepalive:true});
-  let response=await send();
-  // The initial navigation records its visit asynchronously. Retry only a missing prerequisite.
-  if(response.status===409&&currentDay===day){
-   await new Promise(resolve=>setTimeout(resolve,750));
+  let response=await send().catch(()=>null);
+  // Retry transient failures and visits still being written. Server inserts deduplicate retries.
+  for(const delay of [350,1200]){
+   if(currentDay!==day||response&&response.status!==409&&response.status<500)break;
+   await new Promise(resolve=>setTimeout(resolve,delay));
    if(currentDay!==day)return false;
-   response=await send();
+   response=await send().catch(()=>null);
   }
-  if(response.ok&&currentDay===day)sent.add(event);
-  return response.ok;
+  if(response?.ok&&currentDay===day)sent.add(event);
+  return response?.ok??false;
  }).catch(()=>false).finally(()=>{if(currentDay===day)pending.delete(event)});
  pending.set(event,task);
  return task;

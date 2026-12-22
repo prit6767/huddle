@@ -1,4 +1,3 @@
-import type {Metadata} from 'next';
-import {ReviewWorkspace} from '@/components/contracts/review-workspace';
-export const metadata:Metadata={title:'Try a fictional contract review',description:'Explore a fictional freelance agreement with a source-linked local reading checklist.',robots:{index:false,follow:true}};
-export default function Demo(){return <ReviewWorkspace demo/>;}
+import {redirect} from 'next/navigation';
+export const metadata={title:'Chat with Huddle',robots:{index:false,follow:false}};
+export default function LegacyDemo(){redirect('/')}

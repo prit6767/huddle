@@ -52,3 +52,16 @@ test('only production browser navigations qualify for traffic',()=>{
  r.cf={botManagement:{verifiedBot:true}};
  assert.equal(shouldCount(r,new Response()),false);
 });
+
+test('engagement separates eligible visitor IDs from confirmed visible pages',async()=>{
+ const {DatabaseSync}=await import('node:sqlite');
+ const {conversionFunnel}=await import('./console.mjs');
+ const db=new DatabaseSync(':memory:');
+ db.exec(`CREATE TABLE homeowner_visitors_daily(day TEXT,visitor_hash TEXT);
+ CREATE TABLE homeowner_tool_outcomes_daily(day TEXT, visitor_hash TEXT,event TEXT);
+ INSERT INTO homeowner_visitors_daily VALUES ('2026-12-12','old'),('2026-12-14','a'),('2026-12-15','a'),('2026-12-14','b'),('2026-12-14','c');
+ INSERT INTO homeowner_tool_outcomes_daily VALUES ('2026-12-14','a','entry_active'),('2026-12-15','a','entry_upload'),('2026-12-14','b','entry_visible');`);
+ const f=await conversionFunnel({DB:{prepare:sql=>({bind:day=>({results:db.prepare(sql).all({'?1':day})})}),batch:x=>x}},'2026-12-01');
+ assert.deepEqual([f.visitors,f.measurable,f.visible,f.active,f.started],[4,3,2,1,1]);
+ db.close();
+});

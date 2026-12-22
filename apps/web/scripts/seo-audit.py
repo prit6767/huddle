@@ -49,3 +49,11 @@ ET.parse(root/'feed.xml')
 robots=(root/'robots.txt').read_text();assert 'ai-input=yes' in robots and 'Disallow: /admin' in robots and base+'/sitemap.xml' in robots
 assert '/blog/how-to-read-a-contract-before-signing' in (root/'llms.txt').read_text()
 print(f'PASS: {len(urls)} sitemap pages; unique titles/descriptions; canonical, heading, internal links, article schema, workspace noindex, RSS and crawler directives.')
+for path in ['index','chat','review','scam-checker','scan/lease','tools']:
+ html=(root/(path+'.html')).read_text()
+ assert 'id="assistant"' in html and 'aria-label="Message"' in html,path
+ assert 'Check for scams' not in html and 'Check scam' not in html,path
+ p=Page();p.feed(html)
+ assert '/how-it-works' in p.links and '/scam-checker' not in p.links,path
+ if path!='index': assert base+'/'+path not in urls and any('noindex' in r for r in p.robots),path
+print('PASS: Chat entry, Help and legacy tool aliases.')

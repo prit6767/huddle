@@ -16,9 +16,11 @@ export function EntryTracking(){
   function visible(){if(document.visibilityState==='visible')void trackToolUse('entry_visible')}
   visible();
   document.addEventListener('visibilitychange',visible);
+  window.addEventListener('pageshow',visible);
+  window.addEventListener('online',visible);
   function click(e:MouseEvent){
    const a=e.target instanceof Element?e.target.closest('a'):null;
-   if(a?.origin===location.origin&& (a.pathname==='/review'||a.hash==='#start-review'))trackToolUse('entry_click');
+   if(a?.origin===location.origin&& (a.pathname==='/review'||a.hash==='#start-review'||a.hash==='#checker'))trackToolUse('entry_click');
   }
   function engage(e:Event){
    if(!e.isTrusted||document.visibilityState!=='visible')return;
@@ -30,7 +32,7 @@ export function EntryTracking(){
   document.addEventListener('pointerdown',engage);
   document.addEventListener('keydown',engage);
   document.addEventListener('wheel',engage,{passive:true});
-  return()=>{document.removeEventListener('visibilitychange',visible);document.removeEventListener('click',click,true);document.removeEventListener('pointerdown',engage);document.removeEventListener('keydown',engage);document.removeEventListener('wheel',engage)};
+  return()=>{window.removeEventListener('pageshow',visible);window.removeEventListener('online',visible);document.removeEventListener('visibilitychange',visible);document.removeEventListener('click',click,true);document.removeEventListener('pointerdown',engage);document.removeEventListener('keydown',engage);document.removeEventListener('wheel',engage)};
  },[path]);
  return null;
 }

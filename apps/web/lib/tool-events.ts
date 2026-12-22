@@ -1,4 +1,13 @@
 export const toolEvents = {
+ chat_sent:'Personal message submitted',chat_answered:'Assistant reply displayed',
+ checker_visible:'Checker visible',
+ checker_demo:'Opened a fictional check',
+ checker_return:'Returned to check own message',
+ checker_input:'Added non-sample input after returning',
+ checker_submit:'Submitted a qualifying check after input',
+ checker_result:'Saw the qualifying result',
+ scam_submitted:'Message submitted for a scam check',
+ scam_checked:'Scam results displayed',
  entry_visible:'Public page visible',
  entry_active:'Public page interaction',
  entry_engaged:'Homepage interaction',
