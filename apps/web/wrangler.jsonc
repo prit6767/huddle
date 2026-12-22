@@ -19,6 +19,7 @@
     "database_id": "3cf6ede5-2a60-4630-af82-1b8b417103b6"
   }],
   "vars": {
+    "CHAT_ENABLED": "false",
     "QUOTE_ANALYSIS_ENABLED": "false",
     "CONTRACT_ANALYSIS_ENABLED": "false",
     "CONTRACT_REVIEW_APPROVED": "false",

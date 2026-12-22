@@ -9,7 +9,7 @@ import {toolUserStats,toolOutcomeStats} from './tool-users.mjs';
 import {visitorStats} from './visitors.mjs';
 import { createHash, timingSafeEqual } from 'node:crypto';
 
-export const PUBLIC_PAGES = [...Object.keys(landings).map(k=>'/scan/'+k),'/blog','/contract-reader','/compare-contracts','/editorial-policy',...contractPosts.map(p=>'/blog/'+p.slug),'/contract-examples','/review','/compare-versions','/quote-demo','/contracts',...Object.keys(contractTypes).map(x=>`/contracts/${x}`),'/terms','/demo', '/', '/compare/hvac-quotes', '/compare/roofing-quotes', '/tools', '/tools/quote-worksheet', '/examples', '/compare', '/guides', '/how-it-works', '/methodology', '/about', '/privacy', '/guides/compare-contractor-quotes', '/guides/understanding-allowances', '/guides/missing-scope'];
+export const PUBLIC_PAGES = [...Object.keys(landings).map(k=>'/scan/'+k),'/chat','/scam-checker','/blog','/contract-reader','/compare-contracts','/editorial-policy',...contractPosts.map(p=>'/blog/'+p.slug),'/contract-examples','/review','/compare-versions','/quote-demo','/contracts',...Object.keys(contractTypes).map(x=>`/contracts/${x}`),'/terms','/demo', '/', '/compare/hvac-quotes', '/compare/roofing-quotes', '/tools', '/tools/quote-worksheet', '/examples', '/compare', '/guides', '/how-it-works', '/methodology', '/about', '/privacy', '/guides/compare-contractor-quotes', '/guides/understanding-allowances', '/guides/missing-scope'];
 export const privateHeaders = {'Cache-Control':'private, no-store', 'Vary':'Authorization', 'X-Robots-Tag':'noindex, nofollow', 'X-Content-Type-Options':'nosniff'};
 export function authorized(request, env) {
   if (!env.HUDDLE_ADMIN_USER || !env.HUDDLE_ADMIN_PASS) return false;

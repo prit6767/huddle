@@ -2,7 +2,7 @@ import {eligibleBrowser} from './analytics-exclusion.mjs';
 import {toolEvents} from '../lib/tool-events.ts';
 import {visitorIdentity} from './visitors.mjs';
 const headers={'Cache-Control':'no-store','X-Robots-Tag':'noindex'};
-const completions=new Set(['contract_scanned','contract_versions','comparison_opened','report_opened','deposit_calculated']);
+const completions=new Set(['chat_answered','contract_scanned','contract_versions','comparison_opened','report_opened','deposit_calculated']);
 export async function recordToolUser(env,hash,now=new Date(),event='tool_used'){
  const day=now.toISOString().slice(0,10),cutoff=new Date(now.getTime()-89*86400000).toISOString().slice(0,10);
  await env.DB.batch([
@@ -43,8 +43,9 @@ export async function toolUse(request,env){
   const now=new Date();
   const [visit]=await env.DB.batch([env.DB.prepare('SELECT 1 FROM homeowner_visitors_daily WHERE visitor_hash=?1 AND day BETWEEN ?2 AND ?3 LIMIT 1').bind(visitor.hash,new Date(+now-86400000).toISOString().slice(0,10),now.toISOString().slice(0,10))]);
   if(!visit.results.length)return new Response(null,{status:409,headers});
-  if(event==='contract_scanned'){
-   const [source]=await env.DB.batch([env.DB.prepare("SELECT 1 FROM homeowner_tool_outcomes_daily WHERE visitor_hash=?1 AND day BETWEEN ?2 AND ?3 AND event='contract_read' LIMIT 1").bind(visitor.hash,new Date(+now-86400000).toISOString().slice(0,10),now.toISOString().slice(0,10))]);
+  if(event==='chat_answered'||event==='contract_scanned'){
+   const prerequisite=event==='chat_answered'?'chat_sent':'contract_read';
+   const [source]=await env.DB.batch([env.DB.prepare("SELECT 1 FROM homeowner_tool_outcomes_daily WHERE visitor_hash=?1 AND day BETWEEN ?2 AND ?3 AND event=?4 LIMIT 1").bind(visitor.hash,new Date(+now-86400000).toISOString().slice(0,10),now.toISOString().slice(0,10),prerequisite)]);
    if(!source.results.length)return new Response(null,{status:409,headers});
   }
   await recordToolUser(env,visitor.hash,now,event);

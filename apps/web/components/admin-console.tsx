@@ -733,7 +733,7 @@ export function AdminConsole() {
             </button>
           ))}
         </nav>
-        <a href="/review" className="dash-open">
+        <a href="/scam-checker#checker" className="dash-open">
           Open scanner
           <ArrowUpRight size={16} />
         </a>

@@ -1,4 +1,5 @@
 export const toolEvents = {
+ chat_sent:'Personal message submitted',chat_answered:'Assistant reply displayed',
  entry_visible:'Public page visible',
  entry_active:'Public page interaction',
  entry_engaged:'Homepage interaction',

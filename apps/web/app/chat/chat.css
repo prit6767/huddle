@@ -1,0 +1,104 @@
+.assistant{--ink:#241e1a;--line:#e8e2dc;--accent:#b3391a;color:var(--ink);font:400 16px/1.55 Figtree,sans-serif;text-align:left;background:#fff}
+.assistant>section{width:min(94%,940px);margin:auto;padding:65px 0 90px}
+.assistant h1,.assistant h2{font:600 clamp(44px,5vw,74px)/1.05 Figtree,sans-serif;letter-spacing:-.06em;margin:0;text-wrap:balance}
+.assistant h1 span{color:#e74723}
+.assistant .welcome>p{font-size:20px;margin:16px auto 32px;color:#615650;text-wrap:balance}
+.assistant button,.assistant select{appearance:auto;font:600 15px Figtree,sans-serif;letter-spacing:normal;text-transform:none;background:transparent;color:#554942;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;border:1px solid transparent;border-radius:12px;padding:9px 12px}
+.assistant svg{width:18px;height:18px;flex:none;stroke-width:1.8}
+.assistant button:hover:not(:disabled),.assistant select:hover{background:#f6f2ef;color:#281f1a}
+.assistant button:disabled{cursor:default;opacity:.65}
+.assistant .modes,.assistant .reuse{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:24px auto 16px}
+.assistant .modes button,.assistant .reuse button,.assistant .chat-title button{background:white;border-color:var(--line);border-radius:32px;padding:10px 16px}
+.assistant .modes button[aria-pressed=true]{color:var(--accent);border-color:#f09977;background:#fff0e9}
+.assistant .composer,.assistant .source,.assistant .conversation{width:min(100%,780px);margin:auto}
+.assistant .composer{background:#fff;border:1px solid #d8c9bf;box-shadow:0 9px 30px #49200c0c,0 2px 6px #49200c08;border-radius:24px;padding:18px}
+.assistant .composer:focus-within{border-color:#ed6439;box-shadow:0 0 0 3px #ffede5}
+.assistant textarea{background:white;display:block;width:100%;padding:5px 8px;scroll-margin-top:180px;border:0;outline:none!important;box-shadow:none;resize:vertical;min-height:95px;max-height:55vh;color:var(--ink);font:400 18px/1.55 Figtree,sans-serif}
+.assistant textarea::placeholder{color:#786f68}
+.assistant .controls,.assistant .source,.assistant .chat-title{display:flex;gap:6px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:10px}
+.assistant .controls select{margin-right:auto;max-width:135px}
+.assistant button.send{background:var(--ink);color:white;padding:12px 20px;border-radius:32px;min-height:46px}
+.assistant button.send:disabled{background:#eeeae6;color:#71665d;opacity:1}
+.assistant button.send:hover:not(:disabled){background:var(--accent);color:white}
+.assistant .source{color:#675b55;margin-top:6px;font-size:14px;padding-left:12px}
+.assistant .source span{display:flex;gap:7px;align-items:center}
+.assistant .source button{color:var(--accent)}
+.assistant .reuse{font-size:14px;color:#695e55;margin-top:32px}
+.assistant .reuse button{font-size:14px;padding:7px 14px;min-height:38px;font-weight:500}
+.assistant .conversation{padding:18px 0 60px;width:min(92%,780px)}
+.assistant .chat-title h1,.assistant h2{font-size:32px;letter-spacing:-.045em}
+.assistant article{scroll-margin-top:100px;overflow-wrap:anywhere}
+.assistant article p,.assistant .question{white-space:pre-wrap;font-size:18px;line-height:1.65;margin:10px 0}
+.assistant .question{max-height:200px;overflow:auto;margin:32px 0 24px auto;width:fit-content;max-width:90%;padding:14px 22px;background:#f6f3ef;border-radius:20px 20px 4px 20px}
+.assistant article strong,.assistant [role=alert],.assistant .welcome>p[role=alert]{color:var(--accent)}
+.assistant dialog p,.assistant details{font-size:16px;color:#655b54;font-weight:400;margin:6px 0}
+.assistant details{border-bottom:1px solid var(--line);padding:14px 0}
+.assistant summary{font-weight:600;cursor:pointer;color:var(--ink)}
+.assistant dialog{width:min(92vw,455px);border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:22px;padding:26px;text-align:left;margin:auto}
+.assistant dialog::backdrop{background:#25181066}
+.assistant dialog button:first-child{float:right}
+.assistant dialog p{margin:18px 0}
+.assistant dialog label{display:block;margin:16px 0;font-size:15px}
+.assistant dialog select,.assistant dialog input[type=password]{width:100%;display:block;padding:12px;border:1px solid #b8ada6;background:#fff;color:var(--ink);border-radius:10px;font-size:16px;margin-top:4px}
+.assistant dialog input[type=checkbox]{accent-color:var(--accent)}
+@media(max-width:650px){
+.assistant .welcome{padding:40px 0 54px}
+.assistant .welcome>p{font-size:17px;max-width:340px;margin-bottom:18px}
+.assistant .modes{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.assistant .controls span{display:none}
+.assistant .composer{padding:10px}
+.assistant .controls button,.assistant .controls select{font-size:14px;padding:8px}
+.assistant .controls select{max-width:96px}
+.assistant .source{font-size:12px;padding:0;gap:0}
+.assistant .source button{font-size:13px;padding:6px}
+}
+.assistant{isolation:isolate}
+.assistant:has(.welcome){
+ background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath d='M40 0v80M0 40h80' stroke='%23f3e8e1' stroke-dasharray='8 5'/%3E%3C/svg%3E") center top;
+ border-bottom:1px solid #eee8e3
+}
+.assistant .welcome{width:min(94%,1200px);padding:clamp(34px,5.5vh,70px) 0 clamp(46px,7vh,90px);text-align:center}
+.assistant .demo-link{display:inline-flex;align-items:center;gap:10px;background:white;color:#261f1b;font-weight:600;font-size:14px;border:1px solid #eeeae7;box-shadow:0 6px 16px #4329100d;padding:6px 14px 6px 7px;border-radius:30px;margin-bottom:24px}
+.assistant .demo-link b{padding:4px 11px;border-radius:20px;background:#241e1a;color:white}
+.assistant .welcome h1{font-size:clamp(48px,5.7vw,84px)}
+.assistant .welcome>p{max-width:570px;margin-bottom:30px}
+.assistant .welcome .composer,.assistant .welcome .source{max-width:680px}
+.assistant .welcome .composer{border:1px solid #efb69e;box-shadow:0 0 0 4px #fff2ea,0 14px 32px #712e1110;border-radius:26px}
+.assistant .welcome .composer:focus-within{border-color:#d8522c;box-shadow:0 0 0 4px #ffe6d8,0 14px 32px #712e1110}
+.assistant .welcome textarea{scroll-margin-top:clamp(160px,44vh,470px)}
+.assistant .modes button{box-shadow:0 4px 10px #48220c08}
+.assistant .modes svg,.assistant .source svg{color:#c43816}
+.assistant .controls button:not(.send),.assistant .controls select{background:#f7f5f2;border-radius:24px}
+.assistant .controls .send{border-radius:12px}
+.assistant .home-trust{margin-top:16px}
+body:has(.assistant .conversation) .home-navigation :is(.chat-tour,.home-demo){display:none}
+.everyday-home .scam-window p{white-space:pre-line}
+.everyday-home .feature-pair :is(button,a),.everyday-home .compare-tools :is(button,a),.everyday-home #formats a{background:transparent;color:#ab3214;font-weight:600;padding:0;min-height:44px}
+.everyday-home .feature-pair button[aria-pressed=true]{box-shadow:inset 3px 0 #e74723;padding-left:16px}
+.everyday-home .illustration p{font-size:19px}
+.everyday-home .compare-tools{display:grid;grid-template-columns:repeat(3,1fr);text-align:left;max-width:1070px;margin:auto}
+.everyday-home .compare-tools article{display:flex;flex-direction:column;align-items:start;padding:clamp(20px,3vw,38px);border-block:1px solid var(--line)}
+.everyday-home .compare-tools article+article{border-left:1px solid var(--line)}
+.everyday-home .compare-tools article:first-child{background:#fff0e8;border:1px solid #ffd7c5;border-radius:16px}
+.everyday-home .compare-tools p{margin:0 0 24px}
+.everyday-home .compare-tools b{font-size:14px;margin-top:auto}
+.everyday-home .compare-tools a,.everyday-home .compare-tools button{font-size:16px}
+.everyday-home .customer-stories-root .row a:nth-child(odd){background:#fff1e9}
+.everyday-home .customer-stories-root .row a:nth-child(even){background:#fff9e8}
+.everyday-home .customer-stories-root strong{margin-top:auto}
+@media(prefers-reduced-motion:no-preference){
+ .assistant :is(.modes button,.demo-link),.everyday-home .row a{transition:transform .2s ease,background .2s ease}
+ .assistant :is(.modes button,.demo-link):hover,.everyday-home .row a:hover{transform:translateY(-2px)}
+}
+@media(max-width:1140px){.navigation-root .home-navigation .chat-tour{display:none}}
+@media(max-width:740px){
+ .assistant .welcome h1{font-size:clamp(40px,11vw,64px)}
+ .assistant .welcome>p{margin-bottom:18px}
+ .assistant .welcome{padding-top:26px}
+ .assistant .demo-link{margin-bottom:18px}
+ .assistant .home-trust{gap:10px 16px;font-size:13px}
+ .assistant .modes button{font-size:14px;padding:8px 5px}
+ .everyday-home .compare-tools{grid-template-columns:1fr}
+ .everyday-home .compare-tools article+article{border-left:0;border-top:0}
+ .everyday-home .compare-tools p{margin-bottom:12px}
+}

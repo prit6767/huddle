@@ -3,12 +3,12 @@ import {contractPosts} from '@/lib/contract-posts';
 export const dynamic='force-static';
 export function GET(){return new Response(`# Huddle
 
-> Free on-device scam checker for texts, emails and screenshots. Huddle flags common English scam patterns. It cannot verify senders or websites and never guarantees safety.
+> Free everyday assistant for summaries, explanations, replies and scam checks for texts, emails and screenshots. Huddle flags common English scam patterns. It cannot verify senders or websites and never guarantees safety.
 
-Huddle scans PDFs, images, plain text files and pasted text locally, simplifies common phrases and flags wording to check. Automatic AI interpretation is disabled. Huddle does not provide legal advice, determine enforceability, or recommend signing. Examples are fictional. Private document text is not published here. This index is a convenience for readers and tools, not an indexing requirement.
+Huddle scans PDFs, images, plain text files and pasted text locally, simplifies common phrases and flags wording to check. Optional AI chat requires a connected provider. Huddle does not provide legal advice, determine enforceability, or recommend signing. Examples are fictional. Private document text is not published here. This index is a convenience for readers and tools, not an indexing requirement.
 
 ## Scam checker
-- [Check a message](${siteUrl}/)
+- [Check a message](${siteUrl}/scam-checker)
 - [How it works](${siteUrl}/how-it-works)
 - [Reading guides](${siteUrl}/blog)
 

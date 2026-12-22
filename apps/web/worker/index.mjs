@@ -1,3 +1,5 @@
+import {personalChat} from './personal-chat.mjs';
+import {chat} from "./chat.mjs";
 import {articleFeedback} from './article-feedback.mjs';
 import {recordIPVisitor} from './ip-visitors.mjs';
 import {contractReview,contractStatus} from './contracts.mjs';
@@ -12,6 +14,8 @@ export default {
   async fetch(request,env,ctx) {
     const url=new URL(request.url);
     let path; try {path=decodeURIComponent(url.pathname);}catch{return new Response('Bad request',{status:400});}
+    if(path==="/api/chat/personal")return personalChat(request);
+    if(path==="/api/chat")return chat(request,env);
     if(path==='/api/articles/feedback')return articleFeedback(request,env);
     if(path==='/api/contracts/status')return contractStatus(env);
     if(path==='/api/contracts/review')return contractReview(request,env);
