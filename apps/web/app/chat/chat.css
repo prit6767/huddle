@@ -115,3 +115,55 @@ body:has(.assistant .conversation) .home-navigation :is(.chat-tour,.home-demo){d
  .assistant .controls select{max-width:84px}
  .assistant dialog{padding:16px}
 }
+.assistant .welcome h1 em{color:#e94620}
+.assistant .welcome>p{max-width:590px}
+.assistant .prompts,.chat-guide .choices,.chat-guide .signals{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px}
+.assistant .prompts{margin:0 auto 18px}
+.assistant .prompts button,.chat-guide .choices button{background:white;border:1px solid #e7e0db;box-shadow:0 3px 7px #4124110a;border-radius:30px;padding:9px 17px;min-height:40px;font-weight:500}
+.assistant .prompts button:hover:not(:disabled),.chat-guide .choices button[aria-pressed=true]{background:#2a211d;color:white}
+.assistant .welcome .composer{max-width:740px;text-align:left;padding:18px}
+.assistant .welcome .source{max-width:740px;padding:0 6px;font-size:14px}
+.assistant .welcome .source span{max-width:540px}
+.assistant .welcome textarea{min-height:118px}
+.assistant .send:not(:disabled){background:#bd391a;color:white}
+.assistant [role=status]{font-weight:600;margin:2px auto}
+.assistant .welcome{padding-bottom:38px}
+.chat-guide .signals{gap:16px 44px;padding:26px 0;color:#574e49;border-bottom:1px solid var(--line)}
+.chat-guide .signals span{display:inline-flex;gap:8px;align-items:center;font-size:16px;font-weight:600}
+.chat-guide small{margin-bottom:16px}
+.chat-guide .choices{margin-bottom:28px}
+.chat-guide .example-stage{background:#ff693c;padding:clamp(18px,5vw,70px);border-radius:24px;display:grid;place-items:center}
+.chat-guide .chat-paper{width:min(100%,760px);border-radius:16px;background:white;padding:clamp(20px,4vw,52px);text-align:left;box-shadow:0 12px 30px #65200b24}
+.chat-guide blockquote{padding:15px 20px;border-radius:18px 18px 4px 18px;background:#f6f3ef;margin:0 0 28px auto;width:fit-content;max-width:90%;font-size:18px}
+.chat-guide .chat-paper strong{font:900 24px Inter,sans-serif;letter-spacing:-.08em}
+.chat-guide .chat-paper strong span{color:#ef4621}
+.chat-guide .chat-paper button{color:var(--rust);font-weight:600;padding:10px 0}
+.chat-guide .walkthrough{display:grid;grid-template-columns:4fr 6fr;text-align:left;gap:7%;align-items:center}
+.chat-guide .walkthrough button{display:block;text-align:left;background:none;padding:17px 0;border-top:1px solid var(--line);width:100%;font-size:22px;font-weight:600;color:#756b64}
+.chat-guide .walkthrough button[aria-pressed=true]{color:#241e1a}
+.chat-guide .walkthrough button span{display:block;font-size:17px;font-weight:400;margin-top:8px}
+.chat-guide .walkthrough .example-stage{background:#fff0e6;min-height:450px;padding:8%}
+.chat-guide .security-built-into-every-root{background:#211d1a;color:white;border-radius:24px;padding:6%}
+.chat-guide .security-built-into-every-root>div{display:grid;grid-template-columns:repeat(3,1fr);text-align:left;gap:22px}
+.chat-guide .security-built-into-every-root article{padding:22px;background:#302925;border-radius:15px}
+.chat-guide .security-built-into-every-root p{color:#eaded5}
+.chat-guide .security-built-into-every-root svg{color:#ff906b}
+.chat-guide .question-wrap{font-size:20px;font-weight:600}
+.chat-guide .faq-header{margin-left:0}
+.chat-guide .start-building-today-root a{color:white}
+.chat-guide .start-building-today-root a:hover{color:white}
+@media(prefers-reduced-motion:no-preference){.chat-guide .chat-paper{animation:hud-in .3s ease-out}}
+@media(max-width:800px){
+ .chat-guide .walkthrough,.chat-guide .security-built-into-every-root>div{grid-template-columns:1fr;gap:16px}
+ .chat-guide .walkthrough .example-stage{min-height:0}
+ .assistant .prompts,.chat-guide .choices{gap:6px}
+ .assistant .prompts button,.chat-guide .choices button{padding:7px 12px;font-size:14px}
+ .assistant .welcome .composer{padding:10px}
+ .assistant .welcome .source{font-size:13px}
+ .assistant .welcome .source span{flex-basis:190px}
+ .assistant .welcome textarea{min-height:92px}
+ .chat-guide .signals{gap:12px}
+ .chat-guide .signals span{font-size:14px}
+}
+body:has(.assistant .conversation) .home-navigation a[href^="#"]:not(.home-start){display:none}
+@media(max-width:385px){.navigation-root .home-start{display:none}}

@@ -146,3 +146,14 @@ test('chat counts submissions before replies and excludes failed attempts from c
  assert.deepEqual(await chatStats(env,since),{visitors:3,sent:2,answered:1,daily:[{day:'2026-12-21',users:1}]});
  assert.equal((await toolUserStats(env,since)).total,1);
 });
+
+test('chat trend requires the same recorded visits and submissions as the period total',async()=>{
+ const env=database(),date=day('2026-12-21');
+ await recordVisitor(env,'a',date);
+ await recordToolUser(env,'a',day('2026-12-20'),'chat_sent');
+ await recordToolUser(env,'a',date,'chat_answered');
+ await recordToolUser(env,'b',date,'chat_sent');
+ await recordToolUser(env,'b',date,'chat_answered');
+ assert.deepEqual(await chatStats(env,'2026-12-21'),{visitors:1,sent:0,answered:0,daily:[]});
+ assert.deepEqual((await chatStats(env,'2026-12-20')).daily,[{day:'2026-12-21',users:1}]);
+});

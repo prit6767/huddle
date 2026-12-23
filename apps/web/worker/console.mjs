@@ -1,3 +1,4 @@
+import {hostedChatStats} from './chat.mjs';
 import {landings} from '../lib/contracts/landings.ts';
 import {feedbackStats} from './article-feedback.mjs';
 import {ipVisitorStats} from './ip-visitors.mjs';
@@ -50,7 +51,7 @@ export async function consoleStats(request, env) {
   if(![7,30,90].includes(days))return Response.json({error:'Choose 7, 30, or 90 days.'},{status:400,headers:privateHeaders});
   const since=new Date(Date.now()-(days-1)*86400000).toISOString().slice(0,10);
   const result=await env.DB.prepare('SELECT day,path,channel,country,views FROM homeowner_daily WHERE day >= ?1 ORDER BY day').bind(since).all();
-  return Response.json({funnel:await conversionFunnel(env,since),chat:await chatStats(env,since),feedback:await feedbackStats(env,since),contracts:await contractAdminStats(env,since),days,since,updatedAt:new Date().toISOString(),rows:result.results,visitors:await visitorStats(env,since),ipVisitors:await ipVisitorStats(env,since),toolUsers:await toolUserStats(env,since),outcomes:await toolOutcomeStats(env,since),measurement:'Document page loads, not unique visitors. Internal client-side navigation is not counted. Known bots and privacy opt-outs are excluded; detection is imperfect.',trackingStarted:'2026-12-06',services:{analytics:'connected',extraction:'local text reading; paid AI disabled',projects:'device-only drafts and exports',searchConsole:'not connected'}},{headers:privateHeaders});
+  return Response.json({funnel:await conversionFunnel(env,since),chat:await chatStats(env,since),hosted:await hostedChatStats(env,since),feedback:await feedbackStats(env,since),contracts:await contractAdminStats(env,since),days,since,updatedAt:new Date().toISOString(),rows:result.results,visitors:await visitorStats(env,since),ipVisitors:await ipVisitorStats(env,since),toolUsers:await toolUserStats(env,since),outcomes:await toolOutcomeStats(env,since),measurement:'Document page loads, not unique visitors. Internal client-side navigation is not counted. Known bots and privacy opt-outs are excluded; detection is imperfect.',trackingStarted:'2026-12-06',services:{analytics:'connected',searchConsole:'not connected'}},{headers:privateHeaders});
 }
 
 export async function conversionFunnel(env,since){
@@ -81,7 +82,14 @@ export async function chatStats(env,since){
     ) SELECT COUNT(*) AS visitors, COUNT(sent) AS sent,
       COUNT(CASE WHEN answered>=sent THEN 1 END) AS answered
       FROM visitors LEFT JOIN steps USING(visitor_hash)`).bind(since),
-    env.DB.prepare("SELECT day,COUNT(DISTINCT visitor_hash) AS users FROM homeowner_tool_outcomes_daily WHERE day>=?1 AND event='chat_answered' GROUP BY day ORDER BY day").bind(since)
+    env.DB.prepare(`WITH senders AS (
+      SELECT visitor_hash,MIN(day) AS sent FROM homeowner_tool_outcomes_daily
+      WHERE day>=?1 AND event='chat_sent' GROUP BY visitor_hash
+    ) SELECT a.day,COUNT(DISTINCT a.visitor_hash) AS users
+      FROM homeowner_tool_outcomes_daily a JOIN senders s USING(visitor_hash)
+      WHERE a.day>=?1 AND a.day>=s.sent AND a.event='chat_answered'
+      AND EXISTS(SELECT 1 FROM homeowner_visitors_daily v WHERE v.visitor_hash=a.visitor_hash AND v.day>=?1)
+      GROUP BY a.day ORDER BY a.day`).bind(since)
   ]);
   return {...totals.results[0],daily:daily.results};
 }

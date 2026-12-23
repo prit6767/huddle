@@ -57,3 +57,7 @@ for path in ['index','chat','review','scam-checker','scan/lease','tools']:
  assert '/how-it-works' in p.links and '/scam-checker' not in p.links,path
  if path!='index': assert base+'/'+path not in urls and any('noindex' in r for r in p.robots),path
 print('PASS: Chat entry, Help and legacy tool aliases.')
+home=(root/'index.html').read_text()
+for section in ['examples','walkthrough','faq','assistant']:
+ assert 'id="'+section+'"' in home,section
+assert 'By sending' in home and 'Use my key' in home

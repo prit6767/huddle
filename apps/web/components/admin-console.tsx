@@ -2,6 +2,12 @@
 import { toolEvents } from "@/lib/tool-events";
 import { z } from "zod";
 const statsSchema = z.object({
+  hosted:z.object({
+    status:z.enum(["ready","daily","monthly","disabled"]),
+    day:z.string(),reset:z.string().datetime(),limit:z.number(),remaining:z.number(),
+    attempts:z.number(),attemptsToday:z.number(),cappedNetworks:z.number(),
+    today:z.number(),total:z.number(),daily:z.number().positive(),monthly:z.number().positive(),reserve:z.number(),
+  }).nullish().catch(null),
   chat:z.object({visitors:z.number(),sent:z.number(),answered:z.number(),daily:z.array(z.object({day:z.string(),users:z.number()}))}).optional(),
   funnel: z
     .object({
@@ -132,7 +138,7 @@ import {
   ShieldCheck,
   Download,
   LayoutDashboard,
-  ScanLine,
+  MessageSquare,
   Users,
   Compass,
   MousePointer2,
@@ -151,7 +157,7 @@ import {
 
 const pages = [
   ["Overview", LayoutDashboard],
-  ["Chat", ScanLine],
+  ["Chat", MessageSquare],
   ["Audience", Users],
   ["Acquisition", Compass],
   ["Engagement", MousePointer2],
@@ -161,7 +167,7 @@ const pages = [
 ] as const;
 const ids = [
   "overview",
-  "contracts",
+  "chat",
   "users",
   "acquisition",
   "engagement",
@@ -430,6 +436,38 @@ function Trend({ d, initial = 0 }: { d: Stats; initial?: number }) {
     </Panel>
   );
 }
+function ClaudeUsage({ d }: { d: Stats }) {
+  const h = d.hosted;
+  if (!h) return <Panel title="Built-in Claude"><p>Usage unavailable. Refresh to check again.</p></Panel>;
+  const label = {ready:"Capacity available",disabled:"Off",monthly:"Monthly limit reached",daily:"Daily limit reached"}[h.status];
+  const money = (n:number) => "$" + (n / 1_000_000).toFixed(3);
+  const reset = new Date(h.reset).toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"});
+  return (
+    <Panel title="Built-in Claude" action={<strong className="dash-quota-state">{label}</strong>}>
+      <div className="dash-quota">
+        <div>
+          <strong className="dash-value">{h.status==="disabled" ? "Off" : number(h.remaining)}</strong>
+          <p>{h.status==="disabled" ? "Built-in chat is disabled or missing configuration." :
+            h.remaining ? "Shared requests left today" : "Free chat paused until "+reset+" at 00:00 UTC"}</p>
+        </div>
+        {([["Today",h.today,h.daily],["This month",h.total,h.monthly]] as const).map(([name,used,cap])=>(
+          <div key={name}>
+            <b>{name} · {pct(used,cap)} reserved</b>
+            <progress aria-label={name+" reserved"} value={used} max={cap}/>
+            <p>{money(used)} of {money(cap)} · UTC</p>
+          </div>
+        ))}
+      </div>
+      <p><b>{number(h.attemptsToday)}</b> requests today · <b>{number(h.attempts)}</b> in the selected {d.days} days · <b>{number(h.cappedNetworks)}</b> networks at the {h.limit} request limit today</p>
+      <details>
+        <summary>How free chat limits work</summary>
+        <p>Each attempt reserves {money(h.reserve)}, including failed requests and owner tests. These amounts are estimates. See provider invoices for actual charges. Personal keys use separate quotas.</p>
+        <p>Network and daily limits reset at midnight UTC. The monthly limit resets on the first. Chat pauses when the next request would exceed either budget. Capacity reflects the last refresh and does not check provider health.</p>
+      </details>
+    </Panel>
+  );
+}
+
 function Funnel({ d }: { d: Stats }) {
   const f = d.chat;
   const base=f?.visitors??0;
@@ -468,12 +506,12 @@ function Funnel({ d }: { d: Stats }) {
             {f.sent
               ? number(f.sent - f.answered) +
                 " sent a message without a recorded reply."
-              : "No submitted content was recorded in this period."}
+              : "No qualifying messages recorded in this period."}
           </p>
           <details>
             <summary>How conversion works</summary>
             <p>
-              Counts distinct browsers visiting during the selected period with a recorded public visit. Steps can span sessions. Missing events and date boundaries affect totals. Older chat events recorded submissions only on success.
+              Counts distinct visiting browsers across built-in Claude and personal keys. Excludes owner browsers and unedited examples. Steps can span sessions. Missing events and date boundaries affect totals. Older chat events recorded submissions only on success.
             </p>
           </details>
         </>
@@ -585,7 +623,7 @@ export function AdminConsole() {
   useEffect(() => {
     function sync() {
       const hash = location.hash.slice(1),
-        i = ids.indexOf(hash);
+        i = ids.indexOf(hash === "contracts" ? "chat" : hash);
       setTab(pages[Math.max(0, i)][0]);
       const period = Number(new URLSearchParams(location.search).get("days"));
       setDays([7, 30, 90].includes(period) ? period : 30);
@@ -625,7 +663,17 @@ export function AdminConsole() {
       rows.push(["period", "", label, n ?? "unavailable"]);
     if ([0, 1, 2, 5, 7].includes(idx)) {
       add("chat_users",d.chat?.answered);
-      add("scanner_users", d.contracts?.users);
+      add("chat_senders",d.chat?.sent);
+      add("chat_visitors",d.chat?.visitors);
+      add("claude_attempts",d.hosted?.attempts);
+      const h=d.hosted;
+      if(h) {
+        const snapshot = {status:h.status, attempts_today:h.attemptsToday, capped_networks:h.cappedNetworks,
+          remaining:h.status==="disabled" ? 0 : h.remaining, today_reserved_usd:h.today/1e6,
+          month_reserved_usd:h.total/1e6, daily_cap_usd:h.daily/1e6, monthly_cap_usd:h.monthly/1e6};
+        for(const [key,value] of Object.entries(snapshot)) rows.push(["snapshot_utc",h.day,"claude_"+key,value]);
+      }
+      if(idx===5)add("scanner_users", d.contracts?.users);
       add("visible_browsers", f?.visible);
       add("visibility_eligible_ids",f?.measurable);
       if(f?.measurable!=null&&f.visible!=null)add("visibility_unknown",Math.max(0,f.measurable-f.visible));
@@ -690,7 +738,7 @@ export function AdminConsole() {
           name: "Chat users",
           value: number(d.chat?.answered),
           hint: "Received a chat reply",
-          icon: ScanLine,
+          icon: MessageSquare,
           page: 1,
         },
         {
@@ -843,6 +891,7 @@ export function AdminConsole() {
                   )}
                 </div>
               )}
+              {[0,1,7].includes(idx) && <ClaudeUsage d={d} />}
               {idx === 0 && (
                 <>
                   <div className="dash-split">
@@ -882,20 +931,16 @@ export function AdminConsole() {
                     <Funnel d={d} />
                   </div>
                   <div className="dash-pair">
-                    <Panel title="Entry activity">
-                      <List items={actions("entry_")} />
-                      <p>
-                        Input alone does not count as a chat. These groups can
-                        overlap.
-                      </p>
+                    <Panel title="Message input">
+                      <List items={actions("entry_").filter(([name]) =>
+                        [toolEvents.entry_paste,toolEvents.entry_upload,toolEvents.entry_failure].some(label=>label===name)
+                      )} />
+                      <p>Distinct browsers across public pages. Input can overlap with older tools and does not count as a sent message.</p>
                     </Panel>
-                    <Panel title="Chat activity"><List items={actions("chat_")}/><p>Distinct browsers per action. Sending alone does not count as receiving a reply.</p></Panel>
-                    <Panel title="Document actions">
-                      <List items={actions("contract_")} />
-                      <p>
-                        Only completed scans count toward scanner users. Short
-                        and test-like inputs may be omitted.
-                      </p>
+                    <Panel title="Reply rate">
+                      <strong className="dash-value">{d.chat ? pct(d.chat.answered,d.chat.sent) : "—"}</strong>
+                      <p>{d.chat?.sent ? number(d.chat.answered)+" of "+number(d.chat.sent)+" sending browsers displayed a reply." : "No qualifying senders recorded."}</p>
+                      <p>Includes personal keys. A missing reply event alone cannot confirm a provider failure.</p>
                     </Panel>
                   </div>
                 </>
@@ -1018,7 +1063,7 @@ export function AdminConsole() {
                       items={actions("").filter(([name]) =>
                         Object.entries(toolEvents).some(
                           ([k, v]) =>
-                            v === name && !/^(contract|demo|entry)_/.test(k),
+                            v === name && !/^(contract|demo|entry|chat)_/.test(k),
                         ),
                       )}
                     />
@@ -1095,29 +1140,8 @@ export function AdminConsole() {
                       <div className="dash-table">
                         {[
                           ["Analytics", "Connected"],
-                          ["Document processing", "Local"],
-                          [
-                            "AI interpretation",
-                            d.contracts
-                              ? d.contracts.aiEnabled
-                                ? "Enabled"
-                                : "Disabled"
-                              : "Unavailable",
-                          ],
-                          [
-                            "Daily AI cap",
-                            d.contracts ? "$" + d.contracts.capUsd : "—",
-                          ],
-                          [
-                            "Reserved today",
-                            d.contracts?.budget
-                              ? "$" + d.contracts.budget.reservedUsd.toFixed(4)
-                              : "—",
-                          ],
-                          [
-                            "AI requests today",
-                            number(d.contracts?.budget?.requests),
-                          ],
+                          ["Free chat", "Built-in Claude"],
+                          ["Personal keys", "Claude or Mistral"],
                           ["Search Console", "Separate"],
                         ].map(([name, value]) => (
                           <div key={name}>
@@ -1127,8 +1151,7 @@ export function AdminConsole() {
                         ))}
                       </div>
                       <p>
-                        Reservations are estimates. A dash means data is
-                        unavailable.
+                        Chat analytics count qualifying replies across both modes. Only built-in Claude draws on the shared budget.
                       </p>
                     </Panel>
                     <Panel
@@ -1183,18 +1206,9 @@ const PUBLISHED = [
     "AI search guidance",
   ],
   ["/sitemap.xml", "Sitemap"],
-  ["/blog", "Contract reading journal"],
-  ["/contract-reader", "Free contract reader"],
-  ["/compare-contracts", "Compare contract versions"],
-  ["/editorial-policy", "Editorial policy"],
-  ["/contracts", "Contract reading guides"],
-  ["/demo", "Fictional contract review"],
-  ["/compare-versions", "Contract wording comparison"],
-  ["/guides/compare-contractor-quotes", "How to compare contractor quotes"],
-  ["/guides/understanding-allowances", "Understanding allowances"],
-  ["/guides/missing-scope", "Missing versus excluded scope"],
-  ["/methodology", "Comparison methodology"],
-  ["/examples", "Fictional roofing example"],
+  ["/", "Huddle chat"],
+  ["/privacy", "Privacy"],
+  ["/blog", "Journal"],
 ];
 
 function EngagementSummary({funnel:f}:{funnel?:{measurable?:number;visible?:number;active?:number;started?:number}}){

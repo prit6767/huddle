@@ -1,3 +1,4 @@
+import {chatDeadline} from './chat-timeout.mjs';
 import {boundedJson} from './contracts.mjs';
 
 const reply=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'private, no-store'}});
@@ -22,12 +23,15 @@ export async function personalChat(request,provider=fetch){
   const headers=new Headers({'content-type':'application/json'});
   if(claude){headers.set('x-api-key',key);headers.set('anthropic-version','2023-06-01')}
   else headers.set('Authorization','Bearer '+key);
-  const res=await provider(claude?'https://api.anthropic.com/v1/messages':'https://api.mistral.ai/v1/chat/completions',
-   {method:'POST',headers,body,redirect:'error',signal:AbortSignal.timeout(30000)});
+  const deadline=chatDeadline();
+  try{
+   const res=await provider(claude?'https://api.anthropic.com/v1/messages':'https://api.mistral.ai/v1/chat/completions',
+   {method:'POST',headers,body,redirect:'manual',signal:deadline.signal});
   if(!res.ok)return reply({},[401,403,429,402].includes(res.status)?res.status:502);
   const result=await boundedJson(res,80000);
   const answer=claude?result.content.filter(b=>b.type==='text').map(b=>b.text).join('\n'):result.choices[0].message.content;
   if(typeof answer!=='string'||!answer.trim()||answer.includes(key))return reply({},502);
   return reply({answer});
+  }finally{deadline.clear()}
  }catch{return reply({},502)}
 }

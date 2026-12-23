@@ -603,3 +603,33 @@ body:has(.admin-console) > footer {
     display: none;
   }
 }
+
+.dash-quota-state {
+  color: var(--accent);
+  font-size: 14px;
+}
+.dash-quota {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr));
+  align-items: center;
+  gap: 18px 32px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 18px;
+}
+.admin-console .dash-quota p {
+  margin: 4px 0 0;
+}
+.dash-quota progress {
+  display: block;
+  width: 100%;
+  height: 8px;
+  margin: 10px 0 6px;
+  border-radius: 8px;
+  overflow: hidden;
+  accent-color: var(--accent);
+  background: var(--line);
+  border: 0;
+}
+.dash-quota progress::-webkit-progress-bar { background: var(--line); }
+.dash-quota progress::-webkit-progress-value { background: var(--accent); }
+.dash-quota progress::-moz-progress-bar { background: var(--accent); }

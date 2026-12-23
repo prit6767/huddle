@@ -2,7 +2,9 @@ export const languages=['English','Español','Français','Deutsch','Português',
 export const starters = [
  'Explain how a solar eclipse works in three sentences.',
  'Help me plan a weekend trip. Ask me about my budget first.',
- 'Write a short thank-you note to a teacher who helped me.'
+ 'Write a short thank-you note to a teacher who helped me.',
+ 'Suggest three creative things to do with friends for free.',
+ 'How do I say “Does tomorrow afternoon work for you?” in casual Spanish?'
 ];
 export function chatPrompt(text:string,language:string){
  return language==='Auto' ? text : 'Respond in '+language+'.\n\n'+text;

@@ -18,7 +18,7 @@ for(const service of ['Claude','Mistral'])test(service+' routes to one endpoint 
  const response=await personalChat(request({service}),async(url,options)=>{
   assert.equal(new URL(url).hostname,claude?'api.anthropic.com':'api.mistral.ai');
   assert.equal(options.headers.get(claude?'x-api-key':'authorization'),claude?key:'Bearer '+key);
-  assert.equal(options.redirect,'error');
+  assert.equal(options.redirect,'manual');
   assert.ok(!options.body.includes(key));
   return Response.json(claude?{content:[{type:'text',text:'OK'}]}:{choices:[{message:{content:'OK'}}]});
  });
@@ -29,4 +29,15 @@ test('provider errors never echo request secrets',async()=>{
  const response=await personalChat(request(),async()=>new Response(key,{status:429}));
  assert.equal(response.status,429);
  assert.ok(!(await response.text()).includes(key));
+});
+test('provider redirects are rejected without forwarding a personal key',async()=>{
+ let calls=0;
+ const result=await personalChat(request(),async(url,opts)=>{
+  calls++;
+  assert.equal(opts.redirect,'manual');
+  return Response.redirect('https://example.org/other',307);
+ });
+ assert.equal(result.status,502);
+ assert.equal(calls,1);
+ assert.equal((await result.text()).includes(key),false);
 });
