@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {qualifiesForChat,starters} from './chat';
+import {qualifiesForChat,starters,moreStarters} from './chat';
 import {chatPrompt,withContext} from './chat';
 import {readLocalDocument} from './read-local-document';
 import {information} from './content';
@@ -8,7 +8,7 @@ import {information} from './content';
 test('general chat preserves the question and supports non-English messages',()=>{
  assert.equal(withContext([],chatPrompt('你好','Auto'),11000)[0].content,'你好');
  for(const value of ['你好','¿Cómo estás?','Explain gravity'])assert.ok(qualifiesForChat(value));
- for(const value of ['test','  ',...starters.map(s=>s.toUpperCase()+'!')])assert.equal(qualifiesForChat(value),false);
+ for(const value of ['test','  ',...[...starters,...moreStarters].map(s=>s.toUpperCase()+'!')])assert.equal(qualifiesForChat(value),false);
  assert.match(information['how-it-works'].title,/chat/);
  assert.doesNotMatch(JSON.stringify(information['how-it-works']),/scam/i);
 });
@@ -28,4 +28,10 @@ test('invalid attachments give actionable errors',async()=>{
  await assert.rejects(read('file.txt','bad\0data'),/UTF-8/);
  await assert.rejects(read('file.zip','abc'),/TXT/);
  await assert.rejects(read('file.pdf','broken'),/PDF/i);
+});
+
+test('alternate starters cover each topic and edits can qualify',()=>{
+ assert.equal(moreStarters.length,starters.length);
+ assert.equal(new Set([...moreStarters,...starters]).size,starters.length*2);
+ for(const text of moreStarters)assert.ok(qualifiesForChat(text+' Please use simple words.'));
 });

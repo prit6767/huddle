@@ -167,3 +167,50 @@ body:has(.assistant .conversation) .home-navigation :is(.chat-tour,.home-demo){d
 }
 body:has(.assistant .conversation) .home-navigation a[href^="#"]:not(.home-start){display:none}
 @media(max-width:385px){.navigation-root .home-start{display:none}}
+
+/* Chat landing and conversation controls */
+.assistant .welcome>p:not([role]){max-width:640px;line-height:1.45;margin:16px auto clamp(22px,4vh,42px)}
+.assistant .prompts button{min-height:44px;padding:10px 16px;font-weight:600}
+.assistant .prompts svg,.chat-guide .signals svg{color:#c43a17}
+.assistant .prompts button:hover:not(:disabled) svg{color:#ff9877}
+.assistant .prompts button:last-child{width:44px;padding:0}
+.assistant .prompts button[aria-pressed=true] svg{transform:rotate(180deg)}
+.assistant .composer{position:relative}
+.assistant .composer .drop-hint{position:absolute;inset:5px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:20px;background:#fff6ef;color:#983616;border:2px dashed #d54b23;pointer-events:none;z-index:1;padding:1rem;text-align:center;font-weight:600}
+.assistant .welcome .composer{border-radius:28px;box-shadow:0 0 0 3px #ffede2,0 15px 40px #80330912}
+.assistant .welcome textarea{min-height:clamp(96px,14vh,136px);resize:vertical}
+.assistant .controls select{max-width:155px}
+.assistant .controls .send{min-width:104px}
+.assistant .controls .send:disabled{color:#65584f;background:#ece8e4}
+.assistant .chat-allowance{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;text-align:center;min-height:26px}
+.assistant .allowance-bars{display:flex;gap:3px}
+.assistant .allowance-bars i{width:12px;height:6px;background:#dacfc8;border-radius:4px}
+.assistant .allowance-bars i[data-left=true]{background:#e54b20}
+.assistant .conversation article{padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.assistant .conversation article strong{display:flex;align-items:center;gap:9px;color:var(--ink)}
+.assistant .conversation article strong:before{content:'';width:12px;height:12px;border-radius:50%;background:#f56838;box-shadow:6px 0 #e74420a8,3px 5px #d59659aa;margin:0 6px 4px 0}
+.assistant .conversation .question{background:#fff1e9}
+.assistant .conversation .composer{border-radius:22px}
+.assistant :is(button,a,select):focus-visible,.chat-guide button:focus-visible{outline:3px solid #bb3818;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+ .assistant .prompts button,.assistant .prompts svg,.assistant .composer{transition:transform .22s ease,box-shadow .22s ease}
+ .assistant .prompts button:hover:not(:disabled){transform:translateY(-2px)}
+}
+@media(max-width:720px){
+ .assistant .welcome>p:not([role]){font-size:17px;max-width:430px;margin:12px auto 20px}
+ .assistant .prompts{margin-bottom:16px;gap:6px}
+ .assistant .prompts button{padding:8px 11px;font-size:14px;gap:5px}
+ .assistant .prompts svg{width:16px}
+ .assistant .welcome .composer{border-radius:21px}
+ .assistant .welcome textarea{font-size:16px;min-height:92px}
+ .assistant .controls select{max-width:132px;font-size:16px}
+ .assistant .controls .send{min-width:82px}
+ .assistant .source,.assistant .welcome .source{font-size:13px;gap:6px;padding:6px 0;margin-top:8px}
+ .assistant .source span{align-items:flex-start;flex:1 1 165px}
+ .assistant .chat-allowance{font-size:13px;gap:6px}
+}
+@media(max-width:380px){
+ .assistant .controls select{max-width:108px}
+ .assistant .prompts button{font-size:13px;padding:7px 9px}
+ .assistant .allowance-bars{display:none}
+}

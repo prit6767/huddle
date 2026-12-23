@@ -6,6 +6,13 @@ export const starters = [
  'Suggest three creative things to do with friends for free.',
  'How do I say “Does tomorrow afternoon work for you?” in casual Spanish?'
 ];
+export const moreStarters = [
+ 'Teach me one useful fact about the ocean, then quiz me on it.',
+ 'Plan a day trip by train. Ask me where I’m starting and what I like to do.',
+ 'Write a friendly message asking a neighbor to water my plants this weekend.',
+ 'Give me three ways to make a rainy afternoon fun using things I already have.',
+ 'Teach me three polite ways to order breakfast in French, with pronunciation tips.'
+];
 export function chatPrompt(text:string,language:string){
  return language==='Auto' ? text : 'Respond in '+language+'.\n\n'+text;
 }
@@ -13,7 +20,7 @@ export function qualifiesForChat(text:string){
  const normalized=(s:string)=>s.normalize('NFKC').toLowerCase().replace(/[\p{P}\s]/gu,'');
  const value=normalized(text);
  return /[\p{L}\p{N}]/u.test(value)&&! /^(test(ing)?|demo|sample|asdf|foo|placeholder|loremipsum|.)$/u.test(value)
-   &&!starters.some(s=>normalized(s)===value);
+   &&![...starters,...moreStarters].some(s=>normalized(s)===value);
 }
 
 export type ChatTurn={text:string;answer:string;prompt:string};

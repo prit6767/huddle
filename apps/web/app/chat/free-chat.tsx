@@ -3,8 +3,8 @@ import {useEffect,useState} from 'react';
 import {ChatGuide,topics} from './chat-guide';
 import {z} from 'zod';
 import {useRef} from 'react';
-import {ArrowUp,Paperclip,Copy,Plus,LockKeyhole,X} from 'lucide-react';
-import {starters,qualifiesForChat,languages,chatPrompt,withContext,type ChatTurn} from '@/lib/chat';
+import {BookOpen,MapPin,PenLine,Lightbulb,Languages,RefreshCw,ArrowUp,Paperclip,Copy,Plus,LockKeyhole,X} from 'lucide-react';
+import {moreStarters,starters,qualifiesForChat,languages,chatPrompt,withContext,type ChatTurn} from '@/lib/chat';
 import {trackToolUse} from '@/lib/tool-usage';
 type Provider='Huddle'|'Claude'|'Mistral';
 type Quota={available:boolean,remaining:number,reset:string};
@@ -12,7 +12,10 @@ const response=z.object({available:z.boolean().optional(),remaining:z.number().i
 function quotaFrom(data:z.infer<typeof response>):Quota{
  return data.available&&data.reset&&data.remaining!==undefined?{available:true,remaining:data.remaining,reset:data.reset}:{available:false,remaining:0,reset:''};
 }
+const promptIcons=[BookOpen,MapPin,PenLine,Lightbulb,Languages];
 export function FreeChat(){
+ const [alternate,setAlternate]=useState(false);
+ const [dragging,setDragging]=useState(false);
 
  const [history,setHistory]=useState<ChatTurn[]>([]);
  const [service,setService]=useState<Provider>('Huddle');
@@ -128,10 +131,16 @@ export function FreeChat(){
  return <><div className="home-intro assistant build-what-runs-your-root" id="chat-top">
   <section className={last?'conversation':'welcome'}>
    {last?<div className="chat-title"><h1>Huddle<span>.</span></h1><button disabled={busy} onClick={clear}><Plus/>New chat</button></div>:<>
-    <a href="#examples" className="demo-link"><b>Claude</b> Explore example chats <ArrowUp style={{transform:'rotate(90deg)'}}/></a>
+    <a href="#examples" className="demo-link"><b>Examples</b> See Huddle in action <ArrowUp style={{transform:'rotate(90deg)'}}/></a>
     <h1>What’s on <em>your mind?</em></h1>
-    <p>Ask a question, plan your next trip or turn a rough idea into a first draft. Chat with Huddle in your language.</p>
-    <div className="prompts" role="group" aria-label="Try a prompt">{topics.map((name,i)=><button key={name} disabled={busy} onClick={()=>usePrompt(starters[i])}>{name}</button>)}</div>
+    <p>Ask a question, draft a message or plan a trip in your language. {service==='Huddle'?'Claude is built in. No sign-up needed.':service+' is connected with your key.'}</p>
+    <div className="prompts" role="group" aria-label="Try a prompt">
+     {topics.map((name,i)=>{
+       const label=alternate?['Quiz me','Day trip','Text a friend','Get ideas','French'][i]:name; const Icon=promptIcons[i], prompt=(alternate?moreStarters:starters)[i];
+       return <button key={name} type="button" title={prompt} aria-label={label+' — '+prompt} disabled={busy} onClick={()=>usePrompt(prompt)}><Icon aria-hidden/>{label}</button>
+     })}
+     <button type="button" aria-label="Switch prompt suggestions" title="Switch prompt suggestions" aria-pressed={alternate} disabled={busy} onClick={()=>setAlternate(!alternate)}><RefreshCw aria-hidden/></button>
+    </div>
    </>}
    <div role="log" aria-label="Conversation">{history.map((turn,i)=><article key={i} id={'turn-'+i}>
     <div dir="auto" className="question">{turn.text}</div>
@@ -139,18 +148,21 @@ export function FreeChat(){
     <p dir="auto">{turn.answer}</p>
     <button onClick={async()=>{try{await navigator.clipboard.writeText(turn.answer);setCopied(i)}catch{setError('Select the answer and copy it manually.')}}}><Copy/>{copied===i?'Copied':'Copy'}</button>
    </article>)}</div>
-   <form className="composer" onSubmit={e=>{e.preventDefault();void send(draft,e.nativeEvent.isTrusted)}} onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();if(e.dataTransfer.files[0])void read(e.dataTransfer.files[0])}}>
-    <textarea id="assistant" ref={input} aria-label="Message" dir="auto" rows={last?3:4} spellCheck={false} autoComplete="off" value={draft} readOnly={busy} placeholder="Ask anything…" aria-describedby="chat-sharing" onPaste={e=>{if(e.clipboardData.files[0]){e.preventDefault();void read(e.clipboardData.files[0])}}} onKeyDown={e=>{if(!e.shiftKey&&e.key==='Enter'&&(!window.matchMedia('(pointer: coarse)').matches||e.metaKey||e.ctrlKey)&&!e.nativeEvent.isComposing){e.preventDefault();e.currentTarget.form?.requestSubmit()}}} onChange={e=>{setDraft(e.target.value);setError('');if(e.nativeEvent.isTrusted&&e.target.value.trim())void trackToolUse('entry_paste')}}/>
+   <form className="composer" data-dragging={dragging} onSubmit={e=>{e.preventDefault();void send(draft,e.nativeEvent.isTrusted)}} onDragOver={e=>{if(e.dataTransfer.types.includes('Files')){e.preventDefault();setDragging(true)}}} onDragLeave={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node|null))setDragging(false)}} onDrop={e=>{setDragging(false);if(e.dataTransfer.files.length){e.preventDefault();if(e.dataTransfer.files.length>1)setError('Attach one file at a time.');else void read(e.dataTransfer.files[0])}}}>
+    {dragging&&<div className="drop-hint"><Paperclip/>Drop one PDF, text file or image here</div>}
+    <textarea id="assistant" ref={input} aria-label="Message" dir="auto" rows={3} spellCheck={false} autoComplete="off" value={draft} readOnly={busy} placeholder={last?"Ask a follow-up…":"Ask anything or drop a file here…"} aria-describedby="chat-sharing" onPaste={e=>{if(e.clipboardData.files[0]){e.preventDefault();void read(e.clipboardData.files[0])}}} onKeyDown={e=>{if(!e.shiftKey&&e.key==='Enter'&&(!window.matchMedia('(pointer: coarse)').matches||e.metaKey||e.ctrlKey)&&!e.nativeEvent.isComposing){e.preventDefault();e.currentTarget.form?.requestSubmit()}}} onChange={e=>{setDraft(e.target.value);setError('');if(e.nativeEvent.isTrusted&&e.target.value.trim())void trackToolUse('entry_paste')}}/>
     <div className="controls">
      <input hidden ref={file} type="file" accept=".pdf,.txt,.png,.jpg,.jpeg,.webp,.heic,.heif" onChange={e=>{const f=e.target.files?.[0];if(f)void read(f);e.target.value=''}}/>
      <button type="button" disabled={busy} aria-label="Attach file" title="PDF, TXT or image up to 10 MB" onClick={()=>file.current?.click()}><Paperclip/><span>Attach</span></button>
-     <select disabled={busy} aria-label="Answer language" value={language} onChange={e=>setLanguage(e.target.value)}><option value="Auto">Auto</option>{languages.map(l=><option key={l}>{l}</option>)}</select>
+     <select disabled={busy} aria-label="Answer language" value={language} onChange={e=>setLanguage(e.target.value)}><option value="Auto">Auto language</option>{languages.map(l=><option key={l}>{l}</option>)}</select>
      {busy?<button type="button" className="send" onClick={()=>work.current?.abort()}>Stop</button>:<button className="send" disabled={paused||!draft.trim()} type="submit">Send<ArrowUp/></button>}
     </div>
    </form>
-   <div className="source"><span id="chat-sharing"><LockKeyhole/>By sending, you share this message and up to four recent exchanges with {service==='Huddle'?'Claude':service}.</span>
+   <div className="source"><span id="chat-sharing"><LockKeyhole/>By sending, you share your message and up to four recent exchanges with {service==='Huddle'?'Claude':service}.</span>
     {service==='Huddle'?<button disabled={busy} onClick={openConnection}>Use my key</button>:<button disabled={busy} onClick={()=>{clear();key.current='';setService('Huddle')}}>Disconnect & clear</button>}</div>
-   <div role="status">{status || (service==='Huddle'?(!quota?'Checking free chat availability…':!quota.available?'Free chat unavailable. Try again shortly or use your own key.':paused?'Chat paused until '+new Date(quota.reset).toLocaleString():quota.remaining+' of 5 free requests left on this network today') : service+' · Personal key')}</div>
+   <div role="status" className="chat-allowance">
+    {!status&&service==='Huddle'&&quota?.available&&<span className="allowance-bars" aria-hidden>{[1,2,3,4,5].map(i=><i key={i} data-left={i<=quota.remaining}/>)}</span>}
+    {status || (service==='Huddle'?(!quota?'Checking free chat availability…':!quota.available?'Free chat unavailable. Try again shortly or use your own key.':paused?'Chat paused until '+new Date(quota.reset).toLocaleString():'Up to '+quota.remaining+' free '+(quota.remaining===1?'request':'requests')+' left on this network today') : service+' · Personal key')}</div>
    {error&&<p role="alert">{error}</p>}
   </section>
   <dialog ref={dialog} aria-labelledby="connect-heading" onClose={e=>{e.currentTarget.querySelector('form')?.reset();setChoice('Claude')}}>
